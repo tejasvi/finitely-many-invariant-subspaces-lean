@@ -38,6 +38,16 @@ of `Lat T`, covers in `Lat T` and the standing hypotheses of general position, a
   - from Section 5: **Theorem 5.3** (`thm:functor`) for the functor of a single-label gap datum with `k(0) = 0` and
     every `r ≥ 1` with `k(m) ≤ r` for all `m`: a separable Hilbert space `𝓡 ⊆ ℋ` with `T^r ℋ ⊆ 𝓡` and `T𝓡 ⊆ 𝓡`, and
     isomorphisms `𝒴_m/𝒳_m ≅ F(m)`, natural in `m`, under which `T` acts as `z`;
+  - the necessity in **Theorem B** (`thmB`): if `T` is a bounded operator on a Hilbert space with `σ(T) = Σ` and `Lat_*
+    T ≅ (L, t)`, then `Σ` has finitely many components `Σ_1, …, Σ_c` and `(L, t) ≅ ∏_i (L_i, t_i)`, where each factor
+    satisfies (a) or (b);
+  - the **Riesz decomposition** (`stmt_riesz_split`), which is used for the necessity in Theorem B: if `σ(T) = K₁ ∪ K₂`
+    with `K₁`, `K₂` nonempty, closed and disjoint, there is a bounded idempotent `P` commuting with `T` such that the
+    restrictions of `T` to `ran P` and `ker P` have the spectra `K₁` and `K₂`. It is not a result of the paper, which
+    uses it as standard background ("Riesz projections"), but a textbook theorem (I. Gohberg, S. Goldberg and M. A.
+    Kaashoek, *Classes of Linear Operators*, Vol. I (Operator Theory: Advances and Applications 49, Birkhäuser, 1990),
+    chapter "Riesz Projections and Functional Calculus", Theorem 2.2 (doi:10.1007/978-3-0348-7509-7_2)) that is not in
+    the pinned Mathlib;
   - the **finite-dimensional case of Theorem B** (L. Brickman and P. A. Fillmore, The invariant subspace lattice of a
     linear transformation, Canad. J. Math. 19 (1967), 810–822; reference [2] of the paper), in both directions: for `Σ`
     nonempty and finite, there is an operator `T` on a finite-dimensional Hilbert space with `σ(T) = Σ` and `Lat_* T ≅
@@ -56,28 +66,30 @@ of `Lat T`, covers in `Lat T` and the standing hypotheses of general position, a
 - **Also relative to `stmt_thm_base0` as the only named premise:** the sufficiency in **Theorem B** (`thmB`) when (a)
   holds for at most one factor and (b) for all others (`stmt_thmB_suff_one`). The general sufficiency is stated
   (`stmt_thmB_suff`) but not proved.
-- **Formalized relative to `stmt_riesz_split` as the only named premise:** the necessity in **Theorem B**: if `T` is a
-  bounded operator on a Hilbert space with `σ(T) = Σ` and `Lat_* T ≅ (L, t)`, then `Σ` has finitely many components
-  `Σ_1, …, Σ_c` and `(L, t) ≅ ∏_i (L_i, t_i)`, where each factor satisfies (a) or (b).
 - **Named premise from Theorem 4.1.** `stmt_thm_base0` is Theorem 4.1 (`thm:base`) for `ℋ' = 0`: for every finite
   lattice `M` with at least two elements and every nonempty, compact and connected `Σ ⊂ ℂ`, an operator `T` on `ℓ²` with
   `σ(T) = Σ` and an isomorphism of `M` onto `Lat T` with infinite-dimensional gaps such that `T − λ` is in general
   position (4.1) for every `λ ∈ Σ`. It is proved in the paper (Theorem 4.1) but not formalized here. Its case `Σ = {0}`
-  implies the named premise `stmt_genpos_exists` of the Lean record cited above (`FinInv.base0_genpos`).
-- **Named premise from textbooks.** `stmt_riesz_split` is not a result of the paper, nor one of the inputs that the
-  paper takes from the literature. It is a textbook theorem that is not in the pinned Mathlib, the Riesz decomposition
-  for a splitting of the spectrum into two disjoint nonempty closed sets: if `σ(T) = K₁ ∪ K₂` with `K₁`, `K₂` nonempty,
-  closed and disjoint, there is a bounded idempotent `P` commuting with `T` such that the restrictions of `T` to `ran P`
-  and `ker P` have the spectra `K₁` and `K₂`. Reference: I. Gohberg, S. Goldberg and M. A. Kaashoek, *Classes of Linear
-  Operators*, Vol. I (Operator Theory: Advances and Applications 49, Birkhäuser, 1990), chapter "Riesz Projections and
-  Functional Calculus", Theorem 2.2 (doi:10.1007/978-3-0348-7509-7_2). The paper uses it as standard background ("Riesz
-  projections") in the proof of the necessity in Theorem B.
+  implies the named premise `stmt_genpos_exists` of the Lean record cited above (`FinInv.base0_genpos`). Cases of
+  Theorem 4.1 for `ℋ' = 0` have been formalized in Lean 4 by others, according to their manuscripts and repository
+  pages: H. Liu and Q. Guo (`github.com/liushanshan999/invariant-subspace-lattices`) for `Σ = {0}`, that is, every
+  finite lattice with at least two elements is `Lat T` for a quasinilpotent operator `T` on `ℓ²` with
+  infinite-dimensional gaps, without the general position (4.1); and Y. Lin (`github.com/CoolRmal/transitive-operators`)
+  for the lattice with two elements, that is, every nonempty compact connected subset of `ℂ` is the spectrum of an
+  operator on `ℓ²` without nontrivial closed invariant subspaces. For contractions, and for `Σ` in the closed unit disc
+  that omits a point of the unit circle, this is also formalized in
+  `github.com/nkya12585-ux/spectra-of-transitive-contractions`, where no author is named. Two further formalizations
+  make no statement on the spectrum: Claude (Anthropic) (`github.com/anthropics/formal-math`, project
+  `isp-hilbert-spaces`) for an operator on `ℓ²` without nontrivial closed invariant subspaces, and H. Liu, Q. Guo and K.
+  Deng (in the repository of Liu and Guo) for a single matrix that realizes a given finite lattice with at least two
+  elements, with infinite-dimensional gaps, on every `ℓ^p`, `1 ≤ p < ∞`, and on `c_0`. We have not built these files,
+  and nothing in this record uses them.
 - **Not formalized:** the sufficiency in Theorem B when (a) holds for two or more factors, the sentences after Theorem B
-  (separability, `ℓ²`, and finite dimension when (b) holds for all `i`), the Riesz decomposition in general, Theorem 4.1
-  (for any `ℋ'`; its case `ℋ' = 0` is the named premise above) with (4.2) and the lemmas and propositions of Section 4,
-  Theorems 5.3 and 6.1 for functors other than those of gap data, Example 3.2, the last sentence of Example 3.3, the
-  paragraph after Corollary 1.2, the consequence drawn in Remark 2.3 for hyperinvariant subspaces, Remark 6.2, the
-  questions of Section 8, and the isomorphism (3.3) as a separate statement. See §4.
+  (separability, `ℓ²`, and finite dimension when (b) holds for all `i`), Theorem 4.1 (for any `ℋ'`; its case `ℋ' = 0` is
+  the named premise above) with (4.2) and the lemmas and propositions of Section 4, Theorems 5.3 and 6.1 for functors
+  other than those of gap data, Example 3.2, the last sentence of Example 3.3, the paragraph after Corollary 1.2, the
+  consequence drawn in Remark 2.3 for hyperinvariant subspaces, Remark 6.2, the questions of Section 8, and the
+  isomorphism (3.3) as a separate statement. See §4.
 - **Axioms.** Every theorem depends only on `propext`, `Classical.choice` and `Quot.sound` (`audit/AxiomsFinInv.lean`).
   There is no `sorry`, no `axiom` and no `native_decide`.
 
@@ -89,16 +101,15 @@ Statements are `def stmt_X : Prop` in `FinInv/Spec.lean` (with the definitions `
 Example 3.3, with `IsMk` and `IsPentChain`), `FinInv/SpecSeveral.lean`, `FinInv/SpecSeveralB.lean` and
 `FinInv/SpecSeveralC.lean` (Theorems 6.1 and 5.3), and `FinInv/SpecThmB.lean` and `FinInv/SpecThmBSuff.lean` (Theorem
 B). They use the definitions `Lat`, `IsCoverIn`, `IsMaxChain`, `IsLatCong`, `ell2`, `GPBase`, `InGenPos`, `InfCodimIn`
-and `adjRangeIn` of the Lean record cited above, in the namespace `ISP`. The statements `stmt_thm_base0`
-(`FinInv/Spec.lean`) and `stmt_riesz_split` (`FinInv/SpecThmB.lean`) are used only as named premises, and
-`stmt_thmB_suff` is only stated; `stmt_thmA_suff` is proved relative to `stmt_thm_base0` and is also a premise of some
-intermediate theorems (`FinInv.cor_posets_suff_of` and `FinInv.chain_op_of_suff` in the table, and the auxiliary
-`FinInv.chain_op_of` and `FinInv.ThmBSuffA.thmB_suff_one_of`). The lists "Not stated" in the docstrings of the
-`Spec*.lean` files refer to the single file, or to version 1; the current list is §4. Proofs are theorems `FinInv.X :
-stmt_X`; the results that take a premise are stated as implications, and the premise is shown in the table. The
-statements about a general Hilbert space are stated for every universe, except Theorems 5.3, 6.1 and B with
-`stmt_riesz_split`, which are stated for Hilbert spaces in `Type`; those about `ℓ²` or finite lattices in `Type` have no
-universe parameter.
+and `adjRangeIn` of the Lean record cited above, in the namespace `ISP`. The statement `stmt_thm_base0`
+(`FinInv/Spec.lean`) is used only as a named premise, and `stmt_thmB_suff` is only stated; `stmt_thmA_suff` is proved
+relative to `stmt_thm_base0` and is also a premise of some intermediate theorems (`FinInv.cor_posets_suff_of` and
+`FinInv.chain_op_of_suff` in the table, and the auxiliary `FinInv.chain_op_of` and `FinInv.ThmBSuffA.thmB_suff_one_of`).
+The lists "Not stated" in the docstrings of the `Spec*.lean` files refer to the single file, or to version 1; the
+current list is §4. Proofs are theorems `FinInv.X : stmt_X`; the results that take a premise are stated as implications,
+and the premise is shown in the table. The statements about a general Hilbert space are stated for every universe,
+except Theorems 5.3, 6.1 and B and the Riesz decomposition, which are stated for Hilbert spaces in `Type`; those about
+`ℓ²` or finite lattices in `Type` have no universe parameter.
 
 | Paper item | Lean statement | Lean theorem | Premises | File |
 |---|---|---|---|---|
@@ -132,7 +143,8 @@ universe parameter.
 | Theorem 6.1 for the functor of gap data with `k_μ(0) = 0`, part (b) in full: in addition to `stmt_thm_several`, `𝓛(m, U')/𝓛(m, U) ≅ U'/U` as `ℂ[z]`-modules for all `𝓛(m, U) ⊆ 𝓛(m, U')`, and infinite-dimensional gaps for all pairs with different closures | `stmt_thm_several_b` | `FinInv.Sev.thm_several_b` | — | `FinInv/SevK0.lean`, `SevK.lean`, `SevL.lean`, `SevBImp.lean`, `SevMainB.lean` |
 | Theorem 6.1 for the functor of gap data with `k_μ(0) = 0`, parts (a), (b) and (c): in addition, a polynomial `Q ≠ 0` with zeros in `Σ` such that `Q(T)` is bounded from `ℋ` to `𝓡` and `Q(T)ℋ_m ⊆ 𝓛(m, 0)` | `stmt_thm_several_c` | `FinInv.Sev.thm_several_c` | — | `FinInv/SevCImp.lean`, `SevMainC.lean` |
 | Theorem 5.3 (`thm:functor`) for the functor of a single-label gap datum with `k(0) = 0`: `𝒴_m/𝒳_m ≅ F(m)`, natural in `m`, with `T` acting as `z` | `stmt_thm_functor_single` | `FinInv.thm_functor_single` | — | `FinInv/SevBImp.lean`, `SevMainB.lean` |
-| Theorem B (`thmB`), necessity: if `σ(T) = Σ` and `Lat_* T ≅ (L, t)`, then `Σ` has finitely many components `Σ_1, …, Σ_c` and `(L, t) ≅ ∏_i (L_i, t_i)` with (a) or (b) for each `i` | `stmt_riesz_split → stmt_thmB_nec` | `FinInv.ThmB.thmB_nec_rel` | `stmt_riesz_split` | `FinInv/ThmB0.lean`, `ThmBA.lean`, `ThmBSplitA.lean`, `ThmBSplitB.lean`, `ThmBSplit.lean`, `ThmBFinA.lean`, `ThmBFinB.lean`, `ThmBFin.lean`, `ThmBMain.lean` |
+| Theorem B (`thmB`), necessity: if `σ(T) = Σ` and `Lat_* T ≅ (L, t)`, then `Σ` has finitely many components `Σ_1, …, Σ_c` and `(L, t) ≅ ∏_i (L_i, t_i)` with (a) or (b) for each `i` | `stmt_thmB_nec` | `FinInv.ThmB.thmB_nec` | — | `FinInv/RieszMain.lean`, `ThmB0.lean`, `ThmBA.lean`, `ThmBSplitA.lean`, `ThmBSplitB.lean`, `ThmBSplit.lean`, `ThmBFinA.lean`, `ThmBFinB.lean`, `ThmBFin.lean`, `ThmBMain.lean` |
+| The Riesz decomposition (textbook; used in the proof of the necessity in Theorem B): if `σ(T) = K₁ ∪ K₂` with `K₁`, `K₂` nonempty, closed and disjoint, there is a bounded idempotent `P` commuting with `T` such that the restrictions of `T` to `ran P` and `ker P` have the spectra `K₁` and `K₂` | `stmt_riesz_split` | `FinInv.ThmB.riesz_split` | — | `FinInv/RieszA.lean`, `RieszB.lean`, `RieszC.lean`, `RieszD.lean`, `RieszMain.lean` |
 | Theorem B, sufficiency, when (a) holds for at most one `i` and (b) for all others: there is a bounded operator `T` on a Hilbert space with `σ(T) = Σ` and `Lat_* T ≅ (L, t)` | `stmt_thm_base0 → stmt_thmB_suff_one` | `FinInv.ThmB.thmB_suff_one_rel` | `stmt_thm_base0` | `FinInv/ThmBSuff0.lean`, `ThmBSuffA.lean`, `ThmBSuffB1.lean`, `ThmBSuffB2.lean`, `ThmBSuffB.lean`, `ThmBSuffFA.lean`, `ThmBSuffMain.lean` |
 | Theorem B in finite dimension (reference [2] of the paper), both directions: for `Σ` nonempty and finite, `(L, t)` is the labelled lattice of an operator with spectrum `Σ` on a finite-dimensional space iff it is a product of chains, one for each `ω ∈ Σ`, each with at least two elements and only `ω`-covers | `stmt_thmB_fd` | `FinInv.ThmB.thmB_fd` | — | the files of the previous row, `FinInv/ThmBSuffFB.lean`, `ThmBSuffFC.lean`, and `split_hyp` and `finDimHyp` from `ThmBSplit.lean` and `ThmBFin.lean` |
 
@@ -150,10 +162,11 @@ a member of `Lat S`, identified with `ℓ²`, proved as `FinInv.compress_ell2`) 
 The statements `stmt_thm_several`, `stmt_thm_several_b` and `stmt_thm_several_c` have the same hypotheses and increasing
 conclusions; `FinInv.thm_several_of_b` and `FinInv.thm_several_b_of_c` derive the weaker ones from the stronger ones.
 `FinInv.ThmB.thmB_nec_of` (`FinInv/ThmBA.lean`) derives the necessity in Theorem B from `stmt_riesz_split` and two
-auxiliary statements (`FinInv/ThmB0.lean`), which are proved as `FinInv.ThmB.split_hyp` and `FinInv.ThmB.finDimHyp`.
-Likewise `FinInv.ThmBSuffA.thmB_suff_one_of` (which also takes `stmt_thmA_suff`) and `FinInv.ThmBSuffA.thmB_fd_of` use
-the auxiliary statements of `FinInv/ThmBSuff0.lean`, proved as `FinInv.ThmB.jordan_hyp`, `FinInv.ThmB.prodB_hyp` and
-`FinInv.ThmB.fd_nec`.
+auxiliary statements (`FinInv/ThmB0.lean`), which are proved as `FinInv.ThmB.split_hyp` and `FinInv.ThmB.finDimHyp`;
+this gives `FinInv.ThmB.thmB_nec_rel : stmt_riesz_split → stmt_thmB_nec` (`FinInv/ThmBMain.lean`), and with
+`FinInv.ThmB.riesz_split` it gives `FinInv.ThmB.thmB_nec`. Likewise `FinInv.ThmBSuffA.thmB_suff_one_of` (which also
+takes `stmt_thmA_suff`) and `FinInv.ThmBSuffA.thmB_fd_of` use the auxiliary statements of `FinInv/ThmBSuff0.lean`,
+proved as `FinInv.ThmB.jordan_hyp`, `FinInv.ThmB.prodB_hyp` and `FinInv.ThmB.fd_nec`.
 
 ## 3. Encoding choices
 - Hilbert spaces are complex inner product spaces with `CompleteSpace`, operators are continuous linear maps
@@ -239,9 +252,6 @@ the auxiliary statements of `FinInv/ThmBSuff0.lean`, proved as `FinInv.ThmB.jord
   are not formalized: that the space of `T` is separable, that `T` can be taken on `ℓ²` iff (a) holds for at least one
   `i`, and that the space is finite-dimensional if (b) holds for all `i`. The theorem of Brickman and Fillmore, to which
   the last sentence refers, is `stmt_thmB_fd`.
-- The Riesz decomposition `stmt_riesz_split` in general. Its finite-dimensional case with `K₁` a single eigenvalue is
-  proved (`FinInv.ThmBSuffF.riesz_split_fd`, `FinInv/ThmBSuffFB.lean`) and used for the finite-dimensional case of
-  Theorem B.
 - Theorem 4.1 (`thm:base`) for an arbitrary `T'` on `ℋ'`, including (4.2) (`eq:split-sum`), and its proof in Section 4
   (Lemmas 4.2–4.7 and Propositions 4.5 and 4.8). Its case `ℋ' = 0` is stated as the named premise `stmt_thm_base0`,
   which is not formalized; the sufficiency in Theorem A, the sufficiency in Corollary 1.2, the example of chains for
@@ -306,6 +316,17 @@ the auxiliary statements of `FinInv/ThmBSuff0.lean`, proved as `FinInv.ThmB.jord
   and the labels agree because the gaps are isomorphic as quotients (`ran P` and `ker P` need not be orthogonal). If `Σ`
   is connected, Proposition 2.2 gives (a) for infinite-dimensional `ℋ`, and in finite dimension `T` is a single Jordan
   block, which gives (b).
+- The Riesz decomposition (`FinInv/RieszA.lean`–`RieszD.lean`), without contour integrals. For a `C¹` function `φ` with
+  compact support and `∂̄φ = 0` near `σ(T)`, let `J(φ) = ∫ ∂̄φ(z) (z − T)⁻¹ dA(z)` (area integral over `ℂ`). If `g` is
+  holomorphic near the support of `φ`, then `∫ ∂̄φ g dA = 0` (integration by parts). Let `φ_1`, `φ_2` have disjoint
+  supports, with `φ_i = 1` near `K_i`. The resolvent identity and Fubini's theorem give `J(φ_1) J(φ_2) = 0`, and
+  comparison with a radial cutoff of large radius gives `J(φ_1) + J(φ_2) = c 1` with a constant `c ≠ 0` (in fact `c <
+  0`). So `P = c⁻¹ J(φ_1)` is an idempotent that commutes with `T`. For `ζ ∉ K_1`, `ζ − T` is invertible on `ran P`: for
+  `ζ ∉ σ(T)` by the resolvent, and for `ζ ∈ K_2`, which is off the support of `φ_1`, a multiple of the integral of
+  `∂̄φ_1(z) (z − ζ)⁻¹ (z − T)⁻¹` gives the inverse. So the restriction of `T` to `ran P` has its spectrum in `K_1`, and
+  similarly for `ker P` and `K_2`. Both inclusions are equalities, because `ζ − T` is invertible if it is invertible on
+  `ran P` and on `ker P`. Everything before the restrictions to `ran P` and `ker P` is proved in any complex Banach
+  algebra.
 - The sufficiency in Theorem B with at most one factor (a) (`FinInv/ThmBSuff*.lean`), by induction on `c`, starting with
   the factor (a), if there is one (the sufficiency in Theorem A), and adding the factors (b) one at a time. The step is
   the paper's Case (b): for a Jordan block `J` with eigenvalue `ω ∉ σ(T')`, every member of `Lat(T' ⊕ J)` is a sum `N' ⊕
@@ -332,14 +353,14 @@ the auxiliary statements of `FinInv/ThmBSuff0.lean`, proved as `FinInv.ThmB.jord
 
 ## 6. Checks and audits
 - **Build:** the project is set up to build with `lake build` (default target `FinInv`). The verification of this
-  release compiled every module (the 238 modules of `FinInv/` and `ISP/` and the root `FinInv.lean`) from source
-  with `lean` in dependency order, into an empty build directory, with Lean 4 v4.35.0, the lakefile's options and
-  Mathlib v4.35.0 (pinned in `lean-toolchain` and `lake-manifest.json`); `lake` itself was not run in that verification.
-- **Axioms:** `audit/AxiomsFinInv.lean` (e.g. `lake env lean audit/AxiomsFinInv.lean`) prints the axioms of the
-  37 theorems (the 33 of the table, the two halves `FinInv.thm_structure_if` and `FinInv.thm_structure_onlyif` of
-  Theorem 3.1, and the implications `FinInv.thm_several_of_b` and `FinInv.thm_several_b_of_c`) and checks, by `example`,
-  that each of them except the two halves proves its statement.
-- **Audits:** independent reviews compared every statement with the paper (the encoding notes are in §3) and checked the
-  composition of the final theorems, their premises and their axioms. The proofs themselves are checked by Lean; the
-  reviews read some of them in full, others only in part, and some not at all. No problem was found, and the corrections
-  to this documentation are applied.
+  release compiled every module (the 243 modules of `FinInv/` and `ISP/` and the root `FinInv.lean`) from source with
+  `lean` in dependency order, into an empty build directory, with Lean 4 v4.35.0, the lakefile's options and Mathlib
+  v4.35.0 (pinned in `lean-toolchain` and `lake-manifest.json`); `lake` itself was not run in that verification.
+- **Axioms:** `audit/AxiomsFinInv.lean` (e.g. `lake env lean audit/AxiomsFinInv.lean`) prints the axioms of the 39
+  theorems (the 34 of the table, the two halves `FinInv.thm_structure_if` and `FinInv.thm_structure_onlyif` of Theorem
+  3.1, and the implications `FinInv.thm_several_of_b`, `FinInv.thm_several_b_of_c` and `FinInv.ThmB.thmB_nec_rel`) and
+  checks, by `example`, that each of them except the two halves proves its statement.
+- **Audits:** independent reviews compared every statement with the paper, and the Riesz decomposition with the textbook
+  theorem (the encoding notes are in §3) and checked the composition of the final theorems, their premises and their
+  axioms. The proofs themselves are checked by Lean; the reviews read some of them in full, others only in part, and
+  some not at all. No problem was found, and the corrections to this documentation are applied.

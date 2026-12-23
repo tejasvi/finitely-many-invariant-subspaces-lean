@@ -67,6 +67,11 @@ import FinInv.ThmBSplitA
 import FinInv.ThmBSplitB
 import FinInv.ThmBSplit
 import FinInv.ThmBMain
+import FinInv.RieszA
+import FinInv.RieszB
+import FinInv.RieszC
+import FinInv.RieszD
+import FinInv.RieszMain
 import FinInv.ThmBSuff0
 import FinInv.ThmBSuffA
 import FinInv.ThmBSuffB1

@@ -8,6 +8,7 @@ import FinInv.ExD
 import FinInv.Base0
 import FinInv.SevMainC
 import FinInv.ThmBMain
+import FinInv.RieszMain
 import FinInv.ThmBSuffMain
 /-! `#print axioms` for the stated results (expected: propext, Classical.choice, Quot.sound). -/
 #print axioms FinInv.base0_genpos
@@ -45,6 +46,8 @@ import FinInv.ThmBSuffMain
 #print axioms FinInv.thm_several_of_b
 #print axioms FinInv.thm_several_b_of_c
 #print axioms FinInv.ThmB.thmB_nec_rel
+#print axioms FinInv.ThmB.riesz_split
+#print axioms FinInv.ThmB.thmB_nec
 #print axioms FinInv.ThmB.thmB_suff_one_rel
 #print axioms FinInv.ThmB.thmB_fd
 universe w
@@ -81,5 +84,7 @@ example : FinInv.stmt_thm_functor_single := FinInv.thm_functor_single
 example : FinInv.stmt_thm_several_b → FinInv.stmt_thm_several := FinInv.thm_several_of_b
 example : FinInv.stmt_thm_several_c → FinInv.stmt_thm_several_b := FinInv.thm_several_b_of_c
 example : FinInv.stmt_riesz_split → FinInv.stmt_thmB_nec := FinInv.ThmB.thmB_nec_rel
+example : FinInv.stmt_riesz_split := FinInv.ThmB.riesz_split
+example : FinInv.stmt_thmB_nec := FinInv.ThmB.thmB_nec
 example : FinInv.stmt_thm_base0 → FinInv.stmt_thmB_suff_one := FinInv.ThmB.thmB_suff_one_rel
 example : FinInv.stmt_thmB_fd := FinInv.ThmB.thmB_fd

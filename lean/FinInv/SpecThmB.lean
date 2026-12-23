@@ -1,7 +1,7 @@
 import FinInv.Spec
 
 /-!
-# Lean statements: the necessity in Theorem B (`thmB`), and the Riesz decomposition as a named premise (no proofs)
+# Lean statements: the necessity in Theorem B (`thmB`), and the Riesz decomposition (no proofs)
 
 Paper: T. S. Tomar, "Operators with finitely many invariant subspaces" (Zenodo 10.5281/zenodo.25516295), Theorem B
 (`thmB`, arbitrary spectrum) in the introduction, and the proof of its necessity in Section 7 (`sec:spec`).
@@ -20,7 +20,7 @@ Paper: T. S. Tomar, "Operators with finitely many invariant subspaces" (Zenodo 1
     Advances and Applications 49, Birkhäuser, 1990), chapter "Riesz Projections and Functional Calculus",
     Theorem 2.2 (doi:10.1007/978-3-0348-7509-7_2).
   * It is not in the pinned Mathlib, which has neither the holomorphic functional calculus nor Riesz projections.
-    It is stated here as a named premise so that the necessity in Theorem B can be proved relative to it.
+    It is proved in `FinInv/RieszMain.lean` (`ThmB.riesz_split`), by area integrals in place of contour integrals.
   * It is not one of the inputs that the paper takes from the literature (such as the construction of Liu and Guo
     behind `ISP.stmt_genpos_exists`). The paper uses it as standard background in the proof of the necessity in
     Theorem B ("Riesz projections").
@@ -65,7 +65,7 @@ def stmt_thmB_nec : Prop :=
           ∃ ω : ℂ, Sg i = {ω} ∧ (∀ x y : Li i, x ≤ y ∨ y ≤ x) ∧ Nontrivial (Li i) ∧
             ∀ x y : Li i, x ⋖ y → ti i x y = (ω : WithTop ℂ)
 
-/-- **The Riesz decomposition** (textbook; named premise): if `σ(T) = K₁ ∪ K₂` with `K₁`, `K₂` nonempty, closed and
+/-- **The Riesz decomposition** (textbook): if `σ(T) = K₁ ∪ K₂` with `K₁`, `K₂` nonempty, closed and
 disjoint, there is a bounded idempotent `P` commuting with `T` such that `T|_{ran P}` has spectrum `K₁` and
 `T|_{ker P}` has spectrum `K₂`. -/
 def stmt_riesz_split : Prop :=
