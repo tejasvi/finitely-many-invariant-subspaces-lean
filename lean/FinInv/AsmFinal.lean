@@ -12,6 +12,9 @@ import FinInv.Wire
   compression to `𝓛₀^⊥` identified with `ℓ²` (`compress_ell2`).
 * `cor_posets_suff_of_base0`: the sufficiency of (i)–(iii) in Corollary 1.2 (`cor_posets_suff_of`).
 * `chain_op_of_base0`: the example of chains for operators (`chain_op_of_suff`).
+
+The premise `stmt_thm_base0` is proved as `thm_base0` (`FinInv/Base0Main.lean`). The results without a premise are
+`thmA_suff`, `cor_posets_suff` and `chain_op` (`FinInv/Base0Use.lean`).
 -/
 
 namespace FinInv

@@ -21,11 +21,20 @@ LaTeX labels refer to that paper.
   and every nonempty, compact and connected `Σ`, an operator `T` on `ℓ²` with `σ(T) = Σ`, an isomorphism of `M` onto
   `Lat T` with infinite-dimensional gaps, and (4.1) (`eq:gp`) for every `λ ∈ Σ`. Its case `Σ = {0}` is equivalent to
   the statement `ISP.stmt_genpos_exists`.
-* Not stated: Theorem B, Theorem 4.1 for `ℋ' ≠ 0` (including (4.2)), the isomorphism (3.3) as a separate statement,
-  Example 3.2, the last sentence of Example 3.3, Theorem 5.3, Theorem 6.1, the remark after the proof of Theorem A
-  (`rem:gapspec`), Section 7 and the questions. (2.1), Remark 2.3, (5.1), Lemmas 5.1 and 5.2, the examples of chains
-  and of `M_k` and the second sentence of Example 3.3 are stated in `FinInv/SpecMore.lean`, `FinInv/SpecChain.lean`
-  and `FinInv/SpecEx.lean`.
+* Stated in other files: Theorem 4.1 in full, for every `T'` on `ℋ'`, with (4.2), in `FinInv/SpecBase1.lean`; Theorem B
+  in `FinInv/SpecThmB.lean` (necessity) and `FinInv/SpecThmBSuff.lean` (sufficiency); Theorem 6.1 for the functors of
+  gap data in `FinInv/SpecSeveral.lean`, `FinInv/SpecSeveralB.lean` and `FinInv/SpecSeveralC.lean`; Theorem 5.3 for
+  every functor in `ISP/SpecFunctorAll.lean`; (2.1), Remark 2.3, (5.1), Lemmas 5.1 and 5.2 in `FinInv/SpecMore.lean`;
+  the examples of chains and of `M_k` and the second sentence of Example 3.3 in `FinInv/SpecChain.lean` and
+  `FinInv/SpecEx.lean`; Example 3.2 and the last sentence of Example 3.3 in `FinInv/SpecExRepl.lean`; the sentences
+  after Theorem A, the consequence in Remark 2.3 and a case of Question 8.5 in `FinInv/SpecConseq.lean`; the paragraph
+  after Corollary 1.2 in `FinInv/SpecXi.lean`; Remark 6.2 and the remark in Question 8.1 on chains with three elements
+  in `FinInv/SpecGapSpec.lean`.
+* Proved: `stmt_thm_base0` is `thm_base0` (`FinInv/Base0Main.lean`), the case `ℋ' = 0` of `thm_base`, which is Theorem
+  4.1 in full. The sufficiency in Theorem A is `thmA_suff` and that in Corollary 1.2 is `cor_posets_suff`
+  (`FinInv/Base0Use.lean`). Theorem B is `ThmB.thmB_iff` (`FinInv/ThmBGen.lean`).
+* Not stated: the isomorphism (3.3) as a separate statement, Theorem 6.1 for functors other than those of gap data, and
+  the questions.
 
 Encoding choices.
 * `Lat T`, covers in `Lat T` (`ISP.IsCoverIn`), `ℓ²` (`ISP.ell2`), the standing hypotheses `ISP.GPBase` (an

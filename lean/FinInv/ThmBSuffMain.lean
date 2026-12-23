@@ -12,6 +12,10 @@ import FinInv.AsmFinal
   `FinInv/ThmBSuffFA.lean`) and Case (b) (`prodB_hyp`, `FinInv/ThmBSuffB.lean`).
 * `thmB_fd : stmt_thmB_fd`: the finite-dimensional case [BF67], both directions, with no premise. The "if" is the same
   induction without a factor (a); the "only if" is `fd_nec` (`FinInv/ThmBSuffFC.lean`).
+
+The premise `stmt_thm_base0` is proved as `thm_base0` (`FinInv/Base0Main.lean`), which gives `thmB_suff_one` without a
+premise (`FinInv/Base0Use.lean`). The sufficiency for any number of factors (a) is `ThmB.thmB_suff`, and Theorem B as an
+equivalence is `ThmB.thmB_iff` (`FinInv/ThmBGen.lean`).
 -/
 
 namespace FinInv

@@ -14,7 +14,7 @@ Paper: T. S. Tomar, "Operators with finitely many invariant subspaces" (Zenodo 1
   an element `b` and a chain `a_0 ⋖ a_1 ⋖ ⋯ ⋖ a_n` of elements that are incomparable to `b`. A labelling of `L` is
   admissible iff the covers that involve `0`, `1` or `b` are `∞`-covers and any two consecutive finite labels in the
   chain are equal. The last sentence of the example (the labelling in which all covers `a_{j-1} ⋖ a_j` have the
-  label `μ` arises from `M = 2²`) is not stated.
+  label `μ` arises from `M = 2²`) is not stated here; see `FinInv/SpecExRepl.lean`.
 
 Encoding choices (in addition to `FinInv/Spec.lean` and `FinInv/SpecChain.lean`).
 * `M_k` is described by its shape (as `ISP.IsMkInterval` in `ISP/Spec7.lean`): `IsMk L` says that there are `k ≥ 3`

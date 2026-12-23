@@ -16,8 +16,8 @@ Paper: "Attainable lattices after a counterexample to the invariant subspace pro
 * `stmt_genpos_exists`: the input of the proof of (iii) ⇒ (i) taken from Lemma 9.7: for every finite lattice `M`
   with at least two elements there is a quasinilpotent operator on `ℓ²` in general position, with lattice isomorphic
   to `M` and only infinite-dimensional gaps. Lemma 9.7(b) proves this by the construction of [LG26] with one more
-  bound on its parameters; this uses the proof of [LG26] and is not formalized, so `stmt_genpos_exists` is a named
-  premise.
+  bound on its parameters. It is proved in `ISP/GenPosExists.lean` (`ISP.genpos_exists`), by a different argument. Some
+  statements of this record have it as an explicit hypothesis.
 * `stmt_thm_gap_iii_i` (**Theorem 9.1, (iii) ⇒ (i)**): if `(L, δ) ≅ L(M; k, κ)` for a gap datum, then there are a
   quasinilpotent `T` on `ℓ²` and a lattice isomorphism of `L` onto `Lat T` carrying `δ` to the gap dimensions.
 
@@ -96,10 +96,9 @@ def stmt_thm_functor_gap : Prop :=
           ((φ L).val.1 = (φ L').val.1 → HasDim (L'.val ⊓ L.valᗮ) 1) ∧
           ((φ L).val.1 ≠ (φ L').val.1 → HasDim (L'.val ⊓ L.valᗮ) ⊤)
 
-/-- The input from Lemma 9.7 used in the proof of Theorem 9.1 (iii) ⇒ (i) (a named premise, see the module
-docstring): for every finite lattice `M` with at least two elements there are a quasinilpotent operator `T` on `ℓ²`
-and an isomorphism `m ↦ H_m` of `M` onto `Lat T` with only infinite-dimensional gaps, for which `T` is in general
-position. -/
+/-- The input from Lemma 9.7 used in the proof of Theorem 9.1 (iii) ⇒ (i) (proved in `ISP/GenPosExists.lean`): for
+every finite lattice `M` with at least two elements there are a quasinilpotent operator `T` on `ℓ²` and an isomorphism
+`m ↦ H_m` of `M` onto `Lat T` with only infinite-dimensional gaps, for which `T` is in general position. -/
 def stmt_genpos_exists : Prop :=
   ∀ (M : Type) [Lattice M] [BoundedOrder M] [Fintype M], (⊥ : M) ≠ ⊤ →
     ∃ (T : ell2 →L[ℂ] ell2) (Hm : M → Submodule ℂ ell2), GPSetting T Hm ∧ InGenPos T Hm

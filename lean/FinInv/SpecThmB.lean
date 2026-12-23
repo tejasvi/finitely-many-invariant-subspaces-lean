@@ -24,7 +24,9 @@ Paper: T. S. Tomar, "Operators with finitely many invariant subspaces" (Zenodo 1
   * It is not one of the inputs that the paper takes from the literature (such as the construction of Liu and Guo
     behind `ISP.stmt_genpos_exists`). The paper uses it as standard background in the proof of the necessity in
     Theorem B ("Riesz projections").
-* Not stated: the sufficiency in Theorem B, and the sentences after Theorem B (the space of `T` is separable; `T` can
+* The sufficiency in Theorem B is stated in `FinInv/SpecThmBSuff.lean`. It is proved as `ThmB.thmB_suff`, and Theorem B
+  as an equivalence is `ThmB.thmB_iff` (`FinInv/ThmBGen.lean`).
+* Not stated in this file: the three statements after Theorem B (the space of `T` is separable; `T` can
   be taken on `ℓ²` iff (a) holds for at least one `i`; the case where (b) holds for all `i`).
 
 Encoding choices (in addition to `FinInv/Spec.lean`).

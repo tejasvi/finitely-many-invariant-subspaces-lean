@@ -21,9 +21,12 @@ Paper: T. S. Tomar, "Operators with finitely many invariant subspaces" (Zenodo 1
   Let `Σ` be nonempty and finite and `(L, t)` a finite labelled lattice. There are a finite-dimensional Hilbert space
   `H` and an operator `T` on `H` with `σ(T) = Σ` and `LatL T ≅ (L, t)` if and only if `(L, t)` is the product of
   chains, one for each `ω ∈ Σ`, each with at least two elements, all of whose covers are `ω`-covers.
-* Not stated: the sentences after Theorem B (the space of `T` is separable; `T` can be taken on `ℓ²` iff (a) holds for
-  at least one `i`; the space is finite-dimensional if (b) holds for all `i`). The necessity in Theorem B is
-  `stmt_thmB_nec` (`FinInv/SpecThmB.lean`).
+* Proved: `stmt_thmB_suff` is `ThmB.thmB_suff`, and Theorem B as an equivalence is `ThmB.thmB_iff`
+  (`FinInv/ThmBGen.lean`), by Theorem 4.1 in full (`thm_base`, `FinInv/Base0Main.lean`). `stmt_thmB_suff_one` is
+  `thmB_suff_one` (`FinInv/Base0Use.lean`), and `stmt_thmB_fd` is `ThmB.thmB_fd` (`FinInv/ThmBSuffMain.lean`).
+* Not stated in this file: the three statements after Theorem B (the space of `T` is separable; `T` can be taken on `ℓ²`
+  iff (a) holds for at least one `i`; the space is finite-dimensional if (b) holds for all `i`). The necessity in
+  Theorem B is `stmt_thmB_nec` (`FinInv/SpecThmB.lean`).
 
 Encoding choices (in addition to `FinInv/Spec.lean` and `FinInv/SpecThmB.lean`).
 * The hypothesis of `stmt_thmB_suff` is the conclusion of `stmt_thmB_nec`, with the same encoding.

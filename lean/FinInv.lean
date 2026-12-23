@@ -81,12 +81,39 @@ import FinInv.ThmBSuffFA
 import FinInv.ThmBSuffFB
 import FinInv.ThmBSuffFC
 import FinInv.ThmBSuffMain
+import ISP.FunctorAll
+import FinInv.Base0A
+import FinInv.Base0B
+import FinInv.Base0C
+import FinInv.Base0D
+import FinInv.Base0E
+import FinInv.Base0F
+import FinInv.Base0G
+import FinInv.Base0H
+import FinInv.Base0I
+import FinInv.Base0J
+import FinInv.Base0Main
+import FinInv.Base0Use
+import FinInv.SpecBase1
+import FinInv.ThmBTransfer
+import FinInv.ThmBGen
+import FinInv.ThmBSpace
+import FinInv.SpecConseq
+import FinInv.Conseq
+import FinInv.SpecExRepl
+import FinInv.ExRepl
+import FinInv.SpecXi
+import FinInv.Xi
+import FinInv.SpecGapSpec
+import FinInv.GapSpec
+import FinInv.GapSpecB
 
 /-!
 # Lean 4 formalization of part of "Operators with finitely many invariant subspaces"
 
 Root module: imports all modules of the formalization. Statements are in `FinInv/Spec.lean`,
 `FinInv/SpecChain.lean`, `FinInv/SpecEx.lean`, `FinInv/SpecMore.lean`, `FinInv/SpecSeveral.lean`,
-`FinInv/SpecSeveralB.lean`, `FinInv/SpecSeveralC.lean`, `FinInv/SpecThmB.lean` and `FinInv/SpecThmBSuff.lean`; the
-inventory is `FORMALIZATION.md`.
+`FinInv/SpecSeveralB.lean`, `FinInv/SpecSeveralC.lean`, `FinInv/SpecThmB.lean`, `FinInv/SpecThmBSuff.lean`,
+`FinInv/SpecBase1.lean`, `FinInv/SpecConseq.lean`, `FinInv/SpecExRepl.lean`, `FinInv/SpecXi.lean`,
+`FinInv/SpecGapSpec.lean` and (with the proofs) `FinInv/ThmBSpace.lean`; the inventory is `FORMALIZATION.md`.
 -/

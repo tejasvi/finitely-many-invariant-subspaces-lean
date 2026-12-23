@@ -21,6 +21,10 @@ Let `t` be admissible with finite labels in `Σ`.
   the interval above `L₀`, and labels correspond.
 
 The case `Λ = ∅` needs no separate treatment: Theorem 6.1 is stated for all gap data, and then `L(M̂; …)` is `M̂`.
+
+The three premises are proved: `Sev.thm_several` (`FinInv/SevMain.lean`), `compress_ell2` (`FinInv/OpF.lean`) and
+`thm_base0` (`FinInv/Base0Main.lean`). The result without a premise is `thmA_suff` (`FinInv/Base0Use.lean`), and a
+version relative to a given operator `T'` is `ThmB.thmA_split` (`FinInv/ThmBGen.lean`).
 -/
 
 namespace FinInv
