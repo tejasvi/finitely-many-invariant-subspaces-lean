@@ -6,6 +6,9 @@ import FinInv.Struct8
 import FinInv.ExB
 import FinInv.ExD
 import FinInv.Base0
+import FinInv.SevMainC
+import FinInv.ThmBMain
+import FinInv.ThmBSuffMain
 /-! `#print axioms` for the stated results (expected: propext, Classical.choice, Quot.sound). -/
 #print axioms FinInv.base0_genpos
 #print axioms FinInv.lem_gaps
@@ -36,6 +39,14 @@ import FinInv.Base0
 #print axioms FinInv.TinvH_inj
 #print axioms FinInv.lem_genposeq_iff
 #print axioms FinInv.lem_codim_ops
+#print axioms FinInv.Sev.thm_several_b
+#print axioms FinInv.Sev.thm_several_c
+#print axioms FinInv.thm_functor_single
+#print axioms FinInv.thm_several_of_b
+#print axioms FinInv.thm_several_b_of_c
+#print axioms FinInv.ThmB.thmB_nec_rel
+#print axioms FinInv.ThmB.thmB_suff_one_rel
+#print axioms FinInv.ThmB.thmB_fd
 universe w
 example : FinInv.stmt_thm_base0 → ISP.stmt_genpos_exists := FinInv.base0_genpos
 example : FinInv.stmt_lem_gaps.{w} := FinInv.lem_gaps.{w}
@@ -64,3 +75,11 @@ example : FinInv.stmt_eq_TinvH.{w} := FinInv.eq_TinvH.{w}
 example : FinInv.stmt_TinvH_inj.{w} := FinInv.TinvH_inj.{w}
 example : FinInv.stmt_lem_genposeq_iff.{w} := FinInv.lem_genposeq_iff.{w}
 example : FinInv.stmt_lem_codim_ops.{w} := FinInv.lem_codim_ops.{w}
+example : FinInv.stmt_thm_several_b := FinInv.Sev.thm_several_b
+example : FinInv.stmt_thm_several_c := FinInv.Sev.thm_several_c
+example : FinInv.stmt_thm_functor_single := FinInv.thm_functor_single
+example : FinInv.stmt_thm_several_b → FinInv.stmt_thm_several := FinInv.thm_several_of_b
+example : FinInv.stmt_thm_several_c → FinInv.stmt_thm_several_b := FinInv.thm_several_b_of_c
+example : FinInv.stmt_riesz_split → FinInv.stmt_thmB_nec := FinInv.ThmB.thmB_nec_rel
+example : FinInv.stmt_thm_base0 → FinInv.stmt_thmB_suff_one := FinInv.ThmB.thmB_suff_one_rel
+example : FinInv.stmt_thmB_fd := FinInv.ThmB.thmB_fd
