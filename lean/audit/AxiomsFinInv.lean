@@ -19,6 +19,11 @@ import FinInv.ExRepl
 import FinInv.Xi
 import FinInv.GapSpec
 import FinInv.GapSpecB
+import FinInv.FunLatA
+import FinInv.GapFun
+import FinInv.FunSevMain
+import FinInv.GapQuot
+import FinInv.NonQnIff
 /-! `#print axioms` for the stated results (expected: propext, Classical.choice, Quot.sound). -/
 #print axioms FinInv.base0_genpos
 #print axioms FinInv.lem_gaps
@@ -87,6 +92,10 @@ import FinInv.GapSpecB
 #print axioms FinInv.gapspec_chain
 #print axioms FinInv.gapspec_constructed
 #print axioms FinInv.gapspec_three
+#print axioms FinInv.funLat_lattice
+#print axioms FinInv.gapFun_iso
+#print axioms FinInv.thm_several_all
+#print axioms FinInv.nonqn_iff
 universe w
 example : FinInv.stmt_thm_base0 → ISP.stmt_genpos_exists := FinInv.base0_genpos
 example : FinInv.stmt_lem_gaps.{w} := FinInv.lem_gaps.{w}
@@ -149,6 +158,11 @@ example : FinInv.stmt_split_fd.{u, v} := FinInv.split_fd
 example : FinInv.stmt_gapspec_chain.{u} := FinInv.gapspec_chain
 example : FinInv.stmt_gapspec_constructed := FinInv.gapspec_constructed
 example : FinInv.stmt_gapspec_three.{u} := FinInv.gapspec_three
+
+example : FinInv.stmt_funLat_lattice.{v, w} := FinInv.funLat_lattice
+example : FinInv.stmt_gapFun_iso := FinInv.gapFun_iso
+example : FinInv.stmt_thm_several_all.{u, v, w} := FinInv.thm_several_all
+example : FinInv.stmt_nonqn_iff := FinInv.nonqn_iff
 
 /-! Theorems A and B as equivalences; their statements are repeated here. -/
 

@@ -1,8 +1,8 @@
-3348c8770c2f264fb544af4af6f37dfe89cf8fed6d277977b955252fb0e0a230  ./FORMALIZATION.md
+f53dee1ff2f0ee65c715480b10aa74cff2ac30eb531218d69defb60371082aef  ./FORMALIZATION.md
 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  ./LICENSE
 606d10a2dc9a136359989bbdb2185ef4b710a8c13ac03d2fc6f6b3919b128f36  ./PROOF_THM41.md
-e30e078c661f7c453b02bb311f87a8b9e83c29ad6afdb1b0e3c56baf04f13033  ./README.md
-802dc1e987ea22ffc6da590d1f432be010b5e2c1116b821b9a02da7d53ef4589  ./lean/FinInv.lean
+5f9c89102d6450f1345404c2f532d3b7f9e2bc3f129642aa061f4bab1b9d52ac  ./README.md
+d7641c7fbb5c69ecdd7963dc1344ef5bc6fe3261373673a49382815b7eddbd1a  ./lean/FinInv.lean
 06f75584a3f0db469f489b33563d1c4055b95c5b777b1503b8e335e5852740d8  ./lean/FinInv/AsmA.lean
 f111aee84bb0c49069e15bee742e37df904ce96795c2d6b01c235030672e1b12  ./lean/FinInv/AsmFinal.lean
 3387678944884c7bad96f1655b5116701f8794893a818dc8594baae61b95f236  ./lean/FinInv/AsmI.lean
@@ -28,6 +28,13 @@ dcd3f7ed74530ae44ca715a53520519f06a8c855632820333e141154373273c8  ./lean/FinInv/
 4834a7be0b48c80922a1a5786c8cf78b358a1a084dfb6d46ee9c81af661b4e0f  ./lean/FinInv/ExC.lean
 118bfc50ecea00137c583f91bbbea76b1231e709ec4627cb8fd99cc6ae3a4031  ./lean/FinInv/ExD.lean
 49ac1b705cb4562dcef1a40947bc228501c7d986a14c18834891018eaec9f0a3  ./lean/FinInv/ExRepl.lean
+571232679ca6ba50f959be79f62f32a26e38e52967124a82e983a1a0755f3d4d  ./lean/FinInv/FunLatA.lean
+cdc8f7a444e7bd5ee33a1a0f87169be2bf22837db2f6372c0def7ec478f88c92  ./lean/FinInv/FunSevA.lean
+1c0546862c3c1e0aeea341a212a67cbdbc5f77cffbf9f406b3f433e17942b33a  ./lean/FinInv/FunSevB.lean
+68b419407ef5104945c1a290cd9622f3be72f216cda017ce9604c02080af091b  ./lean/FinInv/FunSevC.lean
+b81ed0e581f3273ec85a3d6cce1c1a61e078b14d1ce65988389dc6c1322d4750  ./lean/FinInv/FunSevMain.lean
+606b48f15783567d09c5952a5c488b07b834182b8547c4e22d124df168ece3fd  ./lean/FinInv/GapFun.lean
+cb5191b98692390f6b59d35968d4f364e5d6f2bac4f263ce9cb8d82f0e87081a  ./lean/FinInv/GapQuot.lean
 77978c5b7b9e4c4a567fac90c805831deefd2c47ececafc7e7689b8c42340749  ./lean/FinInv/GapSpec.lean
 0ac864a6f9034264e838ded5121ffc5c44fd7a3d35ede617d2400a55896681fb  ./lean/FinInv/GapSpecB.lean
 af5f4e698e3fbaaa6d93f45ac381cce19ec54a3ce15282fb115b282933e171d7  ./lean/FinInv/MoreA.lean
@@ -35,6 +42,7 @@ af5f4e698e3fbaaa6d93f45ac381cce19ec54a3ce15282fb115b282933e171d7  ./lean/FinInv/
 f214885113a0e0adbc7b2968a0a866a5bb3afadc9498d841eda58dcbd5b2ceac  ./lean/FinInv/NecA.lean
 c3f9cc74bf26c6fea4d83815004d7f430db4ebb4e04569aa0e878493c0faeff6  ./lean/FinInv/NecB.lean
 65bfdca9d7ef2ef574c3ac16b9b05c608e0085d28391a90a2ca0e84c9929ce5c  ./lean/FinInv/NecC.lean
+181940628eb27a7a73c5df02782a7e8427a69ccbe82200e90868dfea0107546a  ./lean/FinInv/NonQnIff.lean
 bc38ffe8e42a1feb526ed5fedea52fb8e2bdd22926cb2cc9605293c5019ea044  ./lean/FinInv/OpA.lean
 46d10bf64ba6e07400a2f92b8b346fabea423daae7b6b59fce9d95a42930d314  ./lean/FinInv/OpC.lean
 5c3e84af12727803839d8ceb9cb58b4d61488c56725a3546b9ea0648114d4301  ./lean/FinInv/OpD.lean
@@ -72,8 +80,10 @@ c98d56167ac0c18a33b24b8bde8ac8ad98349b7889dd394f6a5295912bd354d9  ./lean/FinInv/
 e08ad35124f86bc7b95b90faa1a738432ad961caa514b85b9f70f4602436b6ba  ./lean/FinInv/SpecConseq.lean
 17961491c4d53257e8ea38c8ed52e5979b4391d40e020206862535e5ae174442  ./lean/FinInv/SpecEx.lean
 6c9ac8fb95748d1110245714eb03650b0d0f5d32a1df7102dcbde88250ff32e8  ./lean/FinInv/SpecExRepl.lean
+f29c27ab0cbb8e4e1eb7a85e4ddc31ac42cc201fcd9285f8279ac7cfb573853e  ./lean/FinInv/SpecFunSev.lean
 c8d1205d9980bdb06fd1d808337cd96f2c00fce984c722a5d47a383adf5612f9  ./lean/FinInv/SpecGapSpec.lean
 6e0e33fabab3927fe9bb8439c1c43eedfda4319813c0c6396f0b819d9ed974b1  ./lean/FinInv/SpecMore.lean
+81f50e8dd2122dacf0e5a17689e4ab9120e5607b3df154c03f87b974da593e89  ./lean/FinInv/SpecNonQnIff.lean
 a026cecfeed68064dc9f6b232e956571146d8c2622691ae7aa41530e98e35da5  ./lean/FinInv/SpecSeveral.lean
 e064e12d48a5b8522b5a45a2be1542ad6799c5f693cc8b2e8055b12fddeff60b  ./lean/FinInv/SpecSeveralB.lean
 ef9765af7998baa8c08d5a68a6084ca5c07a90b835fb01d730685a875eebc6df  ./lean/FinInv/SpecSeveralC.lean
@@ -204,6 +214,7 @@ c5f6d9f2f7341430b01fe7c6978702211316c6bd67a0ffb0653885878ad270ab  ./lean/ISP/Gap
 8a509d1f273de8c02ad4a50ae6efcf45e0fe9bfa7c19aa96de00afceba96472f  ./lean/ISP/GapEx1.lean
 1076a37bf0f8bd506b7e838b40f0e42bd75b04f93072099b530675c4f41db158  ./lean/ISP/GapEx2.lean
 b89629e3cab5b0004b725e24d880663bdd2e98af3581cc4a2683795d8846217a  ./lean/ISP/GapIter.lean
+c2344b3d54caa11cb36bf7109bb6d983217246d0bd95afc86c59b5a1c25ec97b  ./lean/ISP/GapNecA.lean
 9d70ab2d44cf336895c208d2ef8ee19b9f41118bfb7af05b7fe8867beb7d8a41  ./lean/ISP/GapQuot.lean
 110bb2270b6d282628d4785cc59222e7a76bb3e814cdede0cd1031b9b77bfe24  ./lean/ISP/GenPosA.lean
 013ec37e12c50a804ef9de71c195ca8c8e9ae00ce1637bff4896775ea06666c2  ./lean/ISP/GenPosB.lean
@@ -243,6 +254,8 @@ d20f08db788a863283b92d02846f18f104d4b1736af4a07413f95a3eaf99715d  ./lean/ISP/Mat
 dee265d890ca39a9a339b01d6e9c0fb32710807630f97439a0328eed75833758  ./lean/ISP/NecA.lean
 31205cc16c97fdc21c2f21badba4e9cbdbceaa653c15cb0e5512a3d83cdb37d2  ./lean/ISP/NecB.lean
 eeebe6fba30da72ca0fa53521eb1fc4a9c25984b44c9fffa37b358dd7f80f319  ./lean/ISP/NecFull.lean
+40590deb78a3dffdbc209f2f6fe77748bbcaff260505c01bad8ba4ced7dbb816  ./lean/ISP/NonQnA.lean
+b9c89ddc831739b7875b0d019a7dfb02ed660c91818b80036645bd755bbe7186  ./lean/ISP/NonQnB.lean
 455ce771e5f09e30c90276b52aff795f81f20682a28398ceff60c0ca854e8007  ./lean/ISP/Pentagon.lean
 07ad1411deaafd2416ce290cf1dae66f2a0854031a00b0541e869e2741dc3fad  ./lean/ISP/PentagonAux.lean
 b97042bb271e66fc62aa6f9b96929437e416d7bf5929254dca507393e4dac2f1  ./lean/ISP/PentagonLast.lean
@@ -281,9 +294,11 @@ f84b05dc2a8d7fda6f9c543b68869d55416ff44e5b812fe0e7bf13027c4ee1aa  ./lean/ISP/Spe
 5bc405522bed31e5bc64fce8ea84237a54eb218995ace0150b362b27e077285f  ./lean/ISP/SpecFunctorPres.lean
 b85337d7d4d5cdfbf5191c9b338ff0e145dda793d09a3a4e044e5a20a03637dd  ./lean/ISP/SpecGap.lean
 7cd4a5fed4eb4621b2bbdfc682124acc7e26be4ba581b38e222351fec78e02d1  ./lean/ISP/SpecGapEx.lean
+e56c591cb8161eaa412678373e9da6e997f27a5a648a142cf45e548cf0683891  ./lean/ISP/SpecGapNec.lean
 7023cf2b3aba2d4edc8e481e832311f1adfda408161441c6040bdba5d3c54f95  ./lean/ISP/SpecGapReal.lean
 906e5d9b429cdde2a38c7fb93ecfede79c601b8b8998b06d8bc6fb3abdd88d39  ./lean/ISP/SpecGenPos.lean
 06380bc97afe847b3d26f0516052258d49e956f4084c2217e56b6911edd5164f  ./lean/ISP/SpecGenPosDist.lean
+9f11b738cb08c1fd0883dea63f6e41f1848bda13740d6a30bd04e002098e72e9  ./lean/ISP/SpecNonQn.lean
 6da7d82a901fc9f57768f5c18739f2604c16f8ff402fed0123640192a69630ac  ./lean/ISP/SpecSep.lean
 e6f7ef46960838cd5e4c49d07b7b18e976f25fba86ae985db72f663baa61eded  ./lean/ISP/SpecSepAux.lean
 b8f4c10167b977f13e51f3ced61ece6e4753fdf5cbd0f77e329558c8dad34c52  ./lean/ISP/SpecStrongLim.lean
@@ -291,7 +306,7 @@ a9ab4c57772810759a3a173afc694006da71e7e87a4ab518a1d5d8779625202e  ./lean/ISP/Str
 46c4522a3647c699ffc1e13d2deed8efaf8adecb398e161df67dc21eb05ad163  ./lean/ISP/ThmAB.lean
 ab033082d4142df277c8929ee861af43641f6271bba3d18908775fda5aa38360  ./lean/ISP/ThmD.lean
 f0084f153d2e7bc37f495befed71b5a9fc27fc654e65f4d4bdff49c710f7a1dd  ./lean/ISP/WotCluster.lean
-3fb05b0ead2176740ab3989e0e591d7acd5ae4ed9555406c6d58fa6cc2b5a3d0  ./lean/audit/AxiomsFinInv.lean
+812ef79488972eaaa1479cfe1064aeb2d9e25009477cec31eea819703ade01df  ./lean/audit/AxiomsFinInv.lean
 34b19aaa3b491d7b40bb55c0c8952acf2dc135e877a1a47496aa1eedd3018899  ./lean/lake-manifest.json
 ad918005592a8067925b6da7725df35d02fc77098fd5b456b49c641f8597b11a  ./lean/lakefile.toml
 ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c  ./lean/lean-toolchain

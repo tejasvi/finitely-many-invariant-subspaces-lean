@@ -2,26 +2,26 @@
 
 **License:** Apache-2.0 (see `LICENSE`).
 
-**Changes from version 3** (Zenodo 10.5281/zenodo.25572660). Theorem 4.1 is now formalized in full (`FinInv.thm_base`),
-with an arbitrary operator `T'` on a second Hilbert space `ℋ'`. Its case `ℋ' = 0` (`stmt_thm_base0`) was the only named
-premise of version 3 and is now a theorem (`FinInv.thm_base0`). So the following are formalized without premises:
-**Theorem A** as an equivalence (`FinInv.thmA_iff`), the sufficiency in Corollary 1.2, the example of chains for
-operators, and **Theorem B** as an equivalence (`FinInv.ThmB.thmB_iff`), with the three statements after it. No named
-premise remains; the forms relative to `stmt_thm_base0` are kept. The formal proof of Theorem 4.1 is not a transcription
-of the printed proof; it is written out in `PROOF_THM41.md`. Also new are the consequences of Theorem A stated after it,
-the consequence drawn in Remark 2.3, Example 3.2, the last sentence of Example 3.3, the first sentence of the paragraph
-after Corollary 1.2, Remark 6.2 with the remark in Question 8.1, the finite-dimensional case of Question 8.5, which the
-paper states as known, and Theorem 5.3 for every functor (`ISP.thm_functor_all`, from the Lean record cited below). The
-other modules of version 3 are unchanged, except for comments in `Spec.lean`, `SpecEx.lean`, `SpecThmB.lean`,
-`SpecThmBSuff.lean`, `AsmFinal.lean`, `AsmM.lean` and `ThmBSuffMain.lean` in `lean/FinInv/` and in `SpecFunctor.lean` in
-`lean/ISP/`; `lean/ISP/` has new modules from version 11 of that record.
+**Changes from version 4** (Zenodo 10.5281/zenodo.25582346). **Theorem 6.1** is now formalized for every functor `F : M
+→ Mod` with `F(0) = 0` such that all eigenvalues of `z` on the modules `F(m)` belong to `Σ`, parts (a), (b) and (c)
+(`FinInv.thm_several_all`); before, only for the functors of gap data. Also new: `L(F)` is a lattice for every functor
+`F`, with the joins and meets given in the paper; (3.2) defines a functor; and the isomorphism (3.3), `L(M; (k_μ,
+κ_μ)_{μ ∈ Λ}) ≅ L(F)`, with the description of the labels after it (`FinInv.funLat_lattice`, `FinInv.gapFun`,
+`FinInv.gapFun_iso`); and the conclusion that the paper draws after Corollary 1.2: the condition that is necessary by
+Proposition 8.5(i) of "Attainable lattices after a counterexample to the invariant subspace problem" (version 4, Zenodo
+10.5281/zenodo.25511091) is also sufficient (`FinInv.nonqn_iff`). None of these results depends on a premise. The
+modules of version 4 are unchanged; comments in `FinInv/Spec.lean`, `SpecSeveralB.lean`, `SpecSeveralC.lean` and
+`ISP/SpecFunctorAll.lean` still say that Theorem 6.1 for general functors, the isomorphism (3.3) or that `L(F)` is a
+lattice is not stated. The folder `lean/ISP/` is now taken from version 12 of the Lean record cited below; the modules
+used in version 4 are the same there, and comments in `lean/ISP/` that call statements premises are explained in the
+README of that record.
 
 This folder contains a Lean 4 formalization of part of T. S. Tomar, "Operators with finitely many invariant subspaces",
 version 1 (Zenodo 10.5281/zenodo.25516295; `main.tex` sha256
 `4b5ec77eb56f24f832acf3dc0e27924675ff0c3f5af6418d4aab76fcff69d5e1`, `main.pdf` sha256
 `1491b21d08e80535ec5210e1d4d3d02007b4ca87cef8948213028a5f9a84adc5`). Numbers and LaTeX labels refer to that paper. The
-folder `lean/ISP/` contains the part of version 11 of the Lean record of "Attainable lattices after a counterexample to
-the invariant subspace problem" (Zenodo 10.5281/zenodo.25581908) on which the formalization depends. The formalized
+folder `lean/ISP/` contains the part of version 12 of the Lean record of "Attainable lattices after a counterexample to
+the invariant subspace problem" (Zenodo 10.5281/zenodo.25586880) on which the formalization depends. The formalized
 results are:
 - Lemma 2.1, the display (2.1), Proposition 2.2 and Remark 2.3 with the consequence for hyperinvariant subspaces (if
   `Lat T` is finite, the hyperinvariant subspaces of `T` are the members of `Lat T`), and the existence of the labelled
@@ -37,11 +37,17 @@ results are:
   gaps such that `T − λ` is in general position (4.1) for every `λ ∈ Σ` and `Lat(T' ⊕ T) = {N' ⊕ ℋ_m}` (4.2);
 - **Corollary 1.2**: the form `t(S ⋖ S ∪ {p}) = τ(p)` of the labels, the necessity and the sufficiency of (i)–(iii), and
   the equivalence of (i)–(iii) with the admissibility of this labelling; and the first sentence of the paragraph after
-  it, on the sets `Ξ ⊆ P` that belong to the one-dimensional gaps;
+  it, on the sets `Ξ ⊆ P` that belong to the one-dimensional gaps, and the conclusion drawn from it: the condition that
+  is necessary by Proposition 8.5(i) of "Attainable lattices after a counterexample to the invariant subspace problem"
+  (version 4, Zenodo 10.5281/zenodo.25511091) is also sufficient;
 - **Theorem 3.1** (the structure of admissible labellings) with its last sentence and the remark after it, and the claim
-  after (3.3) that `L(M; (k_μ, κ_μ)_{μ ∈ Λ})` is a lattice;
+  after (3.3) that `L(M; (k_μ, κ_μ)_{μ ∈ Λ})` is a lattice; from Section 3 also: `L(F)` is a lattice for every functor
+  `F`, with the joins and meets given in the paper; (3.2) defines a functor; and the isomorphism (3.3), `L(M; (k_μ,
+  κ_μ)_{μ ∈ Λ}) ≅ L(F)`, with the description of the labels after it;
 - the display (5.1) with the sentence after it, and Lemmas 5.1 and 5.2;
-- **Theorem 6.1** for the functor of gap data with `k_μ(0) = 0`, parts (a), (b) and (c);
+- **Theorem 6.1** for every functor `F : M → Mod` with `F(0) = 0` such that all eigenvalues of `z` on the modules `F(m)`
+  belong to `Σ`, parts (a), (b) and (c) (`FinInv.thm_several_all`); and, in separate forms, for the functor of gap data
+  with `k_μ(0) = 0`;
 - **Theorem 5.3** for every functor `F` with `F(0) = 0` (`ISP.thm_functor_all`, in the Lean record cited above), and in
   a separate form for the functor of a single-label gap datum with `k(0) = 0`;
 - **Theorem B**: for `Σ ⊂ ℂ` nonempty and compact and a finite labelled lattice `(L, t)`, there is a bounded operator
@@ -87,18 +93,19 @@ further formalizations make no statement on the spectrum: Claude (Anthropic) (`g
 project `isp-hilbert-spaces`) for an operator on `ℓ²` without nontrivial closed invariant subspaces, and H. Liu, Q. Guo
 and K. Deng (in the repository of Liu and Guo) for a single matrix that realizes a given finite lattice with at least
 two elements, with infinite-dimensional gaps, on every `ℓ^p`, `1 ≤ p < ∞`, and on `c_0`. We have not built these files,
-and nothing in this record uses them.
+and nothing in this record uses them. Parts of the project `isp-hilbert-spaces`, statements and some of the proofs, were
+read as text; no text or code was copied from it.
 
 Not formalized are the lemmas and propositions of Section 4 in their printed form (the formal proof has its own
-versions), Theorem 6.1 for functors other than those of gap data, the isomorphism (3.3) as a separate statement, the
-questions of Section 8 apart from the remarks in Questions 8.1 and 8.5 above, and the remarks and discussions listed in
-`FORMALIZATION.md`, §4. All theorems use only the standard axioms `propext`, `Classical.choice` and `Quot.sound`; there
-is no `sorry` and no `native_decide`. The inventory is **`FORMALIZATION.md`**.
+versions), the questions of Section 8 apart from the remarks in Questions 8.1 and 8.5 above, and the remarks and
+discussions listed in `FORMALIZATION.md`, §4. All theorems use only the standard axioms `propext`, `Classical.choice`
+and `Quot.sound`; there is no `sorry` and no `native_decide`. The inventory is **`FORMALIZATION.md`**.
 
 ## Layout
 - `lean/FinInv/Spec.lean`, `SpecMore.lean`, `SpecChain.lean`, `SpecEx.lean`, `SpecSeveral.lean`, `SpecSeveralB.lean`,
   `SpecSeveralC.lean`, `SpecThmB.lean`, `SpecThmBSuff.lean`, `SpecBase1.lean`, `SpecConseq.lean`, `SpecExRepl.lean`,
-  `SpecXi.lean`, `SpecGapSpec.lean`: definitions and the statements `stmt_*` (no proofs).
+  `SpecXi.lean`, `SpecGapSpec.lean`, `SpecFunSev.lean`, `SpecNonQnIff.lean`: definitions and the statements `stmt_*` (no
+  proofs).
 - `lean/FinInv/NecA.lean`, `NecB.lean`, `NecC.lean`: Lemma 2.1, the labelled lattice `Lat_* T`, Proposition 2.2 and the
   necessity in Theorem A; `lean/FinInv/MoreA.lean`: the display (2.1), the display (5.1) with the sentence after it, and
   Lemmas 5.1 and 5.2; `lean/FinInv/MoreB.lean`: Remark 2.3.
@@ -125,6 +132,10 @@ is no `sorry` and no `native_decide`. The inventory is **`FORMALIZATION.md`**.
   covers; the spectrum), assembled in `SevMain.lean`; the module isomorphisms of part (b) for all pairs and Theorem 5.3
   for a single-label gap datum in `SevK0.lean`, `SevK.lean`, `SevL.lean`, `SevBImp.lean`, `SevMainB.lean`; part (c) in
   `SevCImp.lean`, `SevMainC.lean`.
+- `lean/FinInv/FunLatA.lean`: `L(F)` is a lattice; `lean/FinInv/GapFun.lean`: (3.3); `lean/FinInv/FunSevA.lean`,
+  `FunSevB.lean`, `FunSevC.lean`, `FunSevMain.lean`: Theorem 6.1 for every functor (the lattice of `T|_𝓡` from the maps
+  `𝒴_m → F(m)`; the primary parts of `F` and the spaces `𝓡_μ`; the maps for their intersection; the theorem);
+  `lean/FinInv/GapQuot.lean`: the compression to a gap and the operator on the quotient.
 - `lean/FinInv/AsmA.lean`, `AsmI.lean`, `AsmM.lean`, `OpD.lean`–`OpF.lean`: the sufficiency in Theorem A relative to
   Theorem 4.1 for `ℋ' = 0` (gap data with a new least element, the compression to `𝓛₀^⊥` and the identification with
   `ℓ²`); `lean/FinInv/AsmFinal.lean`: the sufficiency in Theorem A, the sufficiency in Corollary 1.2 and the example of
@@ -143,17 +154,19 @@ is no `sorry` and no `native_decide`. The inventory is **`FORMALIZATION.md`**.
   equivalence; `lean/FinInv/ThmBSpace.lean`: the three statements after it.
 - `lean/FinInv/Conseq.lean`: the sentences after Theorem A, the consequence in Remark 2.3, and the case of Question 8.5;
   `lean/FinInv/ExRepl.lean`: Example 3.2 and the last sentence of Example 3.3; `lean/FinInv/Xi.lean`: the sets `Ξ` after
-  Corollary 1.2; `lean/FinInv/GapSpec.lean`, `GapSpecB.lean`: Remark 6.2 and the remark in Question 8.1.
-- `lean/ISP/`: the 180 modules of the Lean record cited above on which these files depend (definitions of `Lat T`,
+  Corollary 1.2; `lean/FinInv/NonQnIff.lean`: the converse of Proposition 8.5(i) of "Attainable lattices after a
+  counterexample to the invariant subspace problem"; `lean/FinInv/GapSpec.lean`, `GapSpecB.lean`: Remark 6.2 and the
+  remark in Question 8.1.
+- `lean/ISP/`: the 185 modules of the Lean record cited above on which these files depend (definitions of `Lat T`,
   covers, general position, and the theorems used in the proofs).
 - `lean/FinInv.lean`: the root module, importing all of the above.
-- `lean/audit/AxiomsFinInv.lean`: axioms of 67 theorems, and checks that 62 of them prove their statements.
+- `lean/audit/AxiomsFinInv.lean`: axioms of 71 theorems, and checks that 66 of them prove their statements.
 
 ## Build and verify
 - Toolchain: Lean 4 v4.35.0 and Mathlib v4.35.0 (`lean/lean-toolchain`, `lean/lake-manifest.json`).
 - Build: `cd lean && lake exe cache get && lake build`.
 - Verify: `lake env lean audit/AxiomsFinInv.lean` (prints the axioms of each theorem).
-- How this release was checked: every module (the 288 modules of `lean/FinInv/` and `lean/ISP/` and the root
+- How this release was checked: every module (the 303 modules of `lean/FinInv/` and `lean/ISP/` and the root
   `lean/FinInv.lean`) was compiled from source with `lean` in dependency order (same toolchain, options and pinned
   Mathlib), and `audit/AxiomsFinInv.lean` was run; `lake` itself was not run in that check.
 - Checksums: `sha256sum -c SHA256SUMS`.

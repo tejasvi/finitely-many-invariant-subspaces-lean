@@ -1,0 +1,308 @@
+import FinInv.SpecGapSpec
+import ISP.SpecFunctorAll
+
+/-!
+# Lean statements: the lattices `L(F)`, (3.2) and (3.3), and Theorem 6.1 for every functor (no proofs)
+
+Paper: T. S. Tomar, "Operators with finitely many invariant subspaces" (Zenodo 10.5281/zenodo.25516295), Section 3
+(`sec:lattices`, "Gap data and modules") and Section 6, Theorem 6.1 (`thm:several`).
+
+* `stmt_funLat_lattice`: "Any two elements `(m, U), (m', U')` of `L(F)` have the join
+  `(m ∨ m', F(m → m ∨ m') U + F(m' → m ∨ m') U')` and the meet `(m ∧ m', U'')`, where `U''` is the set of all
+  `v ∈ F(m ∧ m')` that are mapped into `U` and into `U'`. So `L(F)` is a lattice." For every functor `F : M → Mod`.
+* `gapFun D`: the functor `F` of (3.2) (`eq:F`) for gap data `(k_μ, κ_μ)_{μ ∈ Λ}`,
+  `F(m) = ⊕_μ ℂ[z]/((z - μ)^{k_μ(m)})`, where `F(m → m')` is multiplication by `(z - μ)^{e_μ(m, m')}` on the summand
+  `μ`, `e_μ(m, m') = k_μ(m') - k_μ(m) + κ_μ(m, m')`. The proofs in its definition show that it is well defined and a
+  functor.
+* `stmt_gapFun_iso`: **(3.3)** (`eq:LF`): `L(M; (k_μ, κ_μ)_{μ ∈ Λ}) ≅ L(F)`, "where `(m, i)` corresponds to `(m, U)` if
+  the `μ`-primary part of `U` has dimension `i_μ` for all `μ`", and the description of the labels after it: "a cover
+  `(m, U) ⋖ (m, U')` has the label `μ` if and only if `z` acts as `μ` on the one-dimensional module `U'/U`".
+* `stmt_thm_several_all`: **Theorem 6.1** (`thm:several`) for every functor `F : M → Mod` with `F(0) = 0` such that all
+  eigenvalues of `z` on the modules `F(m)` belong to `Σ`, with parts (a), (b) and (c).
+
+Encoding choices (in addition to `FinInv/Spec.lean`, `FinInv/SpecSeveral.lean`, `FinInv/SpecGapSpec.lean` and
+`ISP/SpecFunctorAll.lean`).
+* `Mod`, functors, `L(F)` and its order are `ISP.ModFunctor`, `ISP.FunLat` and `ISP.funLatLE`.
+* The hypotheses on `T` in Theorem 6.1 are the conclusions of Theorem 4.1 that are used, as in `stmt_thm_several`: an
+  isomorphism `m ↦ H_m` of `M` onto `Lat T` with infinite-dimensional gaps (`GPBase`), `σ(T) = Σ`, and general position
+  of `T - z` for `z ∈ Σ`. The splitting (4.2) is not used, and neither are compactness and connectedness of `Σ`. `H` is
+  any separable Hilbert space, not only `ℓ²`.
+* `𝓡` is a Hilbert space `R` with a bounded injective `X : R → H` and a bounded `S : R → R` with `X S = T X`, so
+  `S = T|_𝓡`. The isomorphism of (a) is given in the direction `φ : Lat(T|_𝓡) → L(F)`; `𝓛(m, U) = φ⁻¹(m, U)`.
+* (b), first sentence: for `𝓛 = 𝓛(m, U)`, `𝓛' = 𝓛(m, U')` with `U ⊆ U'`, a linear isomorphism `Ψ : 𝓛'/𝓛 → U'/U` with
+  `Ψ[S y] = z Ψ[y]`. The last condition is stated on representatives.
+* (b), second sentence: "`dim 𝓛'/𝓛 = ∞`" is `¬ FiniteDimensional (𝓛' ⊖ 𝓛)`, and "the operator induced by `T` on `𝓛'/𝓛`
+  has the spectrum `Σ`" is `gapSpec S 𝓛 𝓛' = Σ`. The compression of `S` to `𝓛' ⊖ 𝓛` is unitarily equivalent to the
+  operator that `S` induces on the quotient space `𝓛'/𝓛`: for the projection `P` onto `𝓛' ⊖ 𝓛` the map `x + 𝓛 ↦ P x` is
+  isometric, and `P S x = P S P x`, since `S (x - P x) ∈ 𝓛`. This is proved in `FinInv/GapQuot.lean`
+  (`GapSpec.norm_gapQuot`, `GapSpec.gapQuot_comp`, `GapSpec.mem_gapSpec_iff_quot`). "Different closures in `H`" is
+  "different first coordinates under `φ`", which is the same by (a), since `m ↦ H_m` is injective.
+* In (3.2) the modules are quotients of the polynomial ring `ℂ[X]`, and `e_μ(m, m')` is written `k_μ(m') + κ_μ(m, m') -
+  k_μ(m)` with truncated subtraction; the difference is not negative by (3.1).
+-/
+
+namespace FinInv
+
+open ISP Polynomial
+
+universe u v w
+
+/-! ### `L(F)` -/
+
+section Lat
+
+variable {M : Type w} [Lattice M] (F : ModFunctor.{v} M)
+
+/-- The join `(m ∨ m', F(m → m ∨ m') U + F(m' → m ∨ m') U')` in `L(F)`. -/
+def funSup (p q : FunLat F) : FunLat F :=
+  ⟨p.1 ⊔ q.1, p.2.val.map (F.map le_sup_left) ⊔ q.2.val.map (F.map le_sup_right), by
+    intro v hv
+    obtain ⟨_, ⟨a, ha, rfl⟩, _, ⟨b, hb, rfl⟩, rfl⟩ := Submodule.mem_sup.1 hv
+    rw [map_add, ← F.map_z, ← F.map_z]
+    exact Submodule.add_mem_sup ⟨_, p.2.2 a ha, rfl⟩ ⟨_, q.2.2 b hb, rfl⟩⟩
+
+/-- The meet `(m ∧ m', U'')` in `L(F)`, where `U''` is the set of the `v ∈ F(m ∧ m')` that are mapped into `U` and `U'`.
+-/
+def funInf (p q : FunLat F) : FunLat F :=
+  ⟨p.1 ⊓ q.1, p.2.val.comap (F.map inf_le_left) ⊓ q.2.val.comap (F.map inf_le_right), by
+    rintro v ⟨h1, h2⟩
+    refine ⟨?_, ?_⟩
+    · change F.map _ (F.z _ v) ∈ p.2.val
+      rw [F.map_z]
+      exact p.2.2 _ h1
+    · change F.map _ (F.z _ v) ∈ q.2.val
+      rw [F.map_z]
+      exact q.2.2 _ h2⟩
+
+end Lat
+
+/-- `L(F)` is a lattice for every functor `F : M → Mod`, with the given joins and meets. -/
+def stmt_funLat_lattice : Prop :=
+  ∀ (M : Type w) [Lattice M] (F : ModFunctor.{v} M), ∃ inst : Lattice (FunLat F),
+    (∀ p q : FunLat F, inst.le p q ↔ funLatLE F p q) ∧ (∀ p q : FunLat F, inst.sup p q = funSup F p q) ∧
+      ∀ p q : FunLat F, inst.inf p q = funInf F p q
+
+/-! ### The functor of gap data -/
+
+/-- The ideal generated by `(z - μ)^k` in `ℂ[z]`. -/
+noncomputable abbrev cycIdeal (μ : ℂ) (k : ℕ) : Submodule ℂ[X] ℂ[X] := Ideal.span {(X - C μ) ^ k}
+
+theorem mem_cycIdeal {μ : ℂ} {k : ℕ} {p : ℂ[X]} : p ∈ cycIdeal μ k ↔ (X - C μ) ^ k ∣ p := Ideal.mem_span_singleton
+
+/-- The `ℂ[z]`-module `ℂ[z]/((z - μ)^k)`. -/
+def CycMod (μ : ℂ) (k : ℕ) : Type := ℂ[X] ⧸ cycIdeal μ k
+
+noncomputable instance (μ : ℂ) (k : ℕ) : AddCommGroup (CycMod μ k) :=
+  inferInstanceAs (AddCommGroup (ℂ[X] ⧸ cycIdeal μ k))
+
+noncomputable instance (μ : ℂ) (k : ℕ) : Module ℂ[X] (CycMod μ k) :=
+  inferInstanceAs (Module ℂ[X] (ℂ[X] ⧸ cycIdeal μ k))
+
+/-- The complex vector space `ℂ[z]/((z - μ)^k)`: a number `a` acts as the constant polynomial `a`. -/
+noncomputable instance (μ : ℂ) (k : ℕ) : Module ℂ (CycMod μ k) := Module.compHom _ (C : ℂ →+* ℂ[X])
+
+instance (μ : ℂ) (k : ℕ) : IsScalarTower ℂ ℂ[X] (CycMod μ k) := ⟨fun a p v => by
+  change (a • p) • v = C a • (p • v)
+  rw [smul_smul, smul_eq_C_mul]⟩
+
+theorem poly_smul_comm {μ : ℂ} {k : ℕ} (p : ℂ[X]) (a : ℂ) (v : CycMod μ k) : p • (a • v) = a • (p • v) := by
+  change p • ((C a : ℂ[X]) • v) = (C a : ℂ[X]) • (p • v)
+  rw [smul_smul, smul_smul, mul_comm]
+
+/-- The class of a polynomial in `ℂ[z]/((z - μ)^k)`. -/
+noncomputable def cls (μ : ℂ) (k : ℕ) : ℂ[X] →ₗ[ℂ[X]] CycMod μ k := Submodule.mkQ (cycIdeal μ k)
+
+theorem cls_surj (μ : ℂ) (k : ℕ) : Function.Surjective (cls μ k) := Submodule.mkQ_surjective _
+
+theorem cls_eq_zero {μ : ℂ} {k : ℕ} {p : ℂ[X]} : cls μ k p = 0 ↔ (X - C μ) ^ k ∣ p :=
+  (Submodule.Quotient.mk_eq_zero (cycIdeal μ k)).trans mem_cycIdeal
+
+/-- Multiplication by the polynomial `g`, as a map `ℂ[z]/((z - μ)^k) → ℂ[z]/((z - μ)^{k'})`; it is well defined if
+`(z - μ)^{k'}` divides `g (z - μ)^k`. -/
+noncomputable def cycMul (μ : ℂ) (k k' : ℕ) (g : ℂ[X]) (h : (X - C μ) ^ k' ∣ g * (X - C μ) ^ k) :
+    CycMod μ k →ₗ[ℂ[X]] CycMod μ k' :=
+  (cycIdeal μ k).liftQ (g • cls μ k') (fun p hp => by
+    obtain ⟨q, rfl⟩ := mem_cycIdeal.1 hp
+    change g • cls μ k' _ = 0
+    rw [← map_smul, cls_eq_zero, smul_eq_mul, ← mul_assoc]
+    exact h.mul_right q)
+
+theorem cycMul_cls (μ : ℂ) (k k' : ℕ) (g : ℂ[X]) (h : (X - C μ) ^ k' ∣ g * (X - C μ) ^ k) (p : ℂ[X]) :
+    cycMul μ k k' g h (cls μ k p) = cls μ k' (g * p) := by
+  change g • cls μ k' p = _
+  rw [← map_smul, smul_eq_mul]
+
+instance (μ : ℂ) (k : ℕ) : FiniteDimensional ℂ (CycMod μ k) := by
+  refine Module.Finite.of_surjective ((cls μ k).restrictScalars ℂ ∘ₗ (degreeLT ℂ k).subtype) fun v => ?_
+  obtain ⟨p, rfl⟩ := cls_surj μ k v
+  have hm : ((X - C μ) ^ k).Monic := (monic_X_sub_C μ).pow k
+  refine ⟨⟨p %ₘ (X - C μ) ^ k, mem_degreeLT.2 ?_⟩, ?_⟩
+  · have h1 := degree_modByMonic_lt p hm
+    rwa [degree_pow, degree_X_sub_C, nsmul_eq_mul, mul_one] at h1
+  · change cls μ k (p %ₘ (X - C μ) ^ k) = cls μ k p
+    rw [← sub_eq_zero, ← map_sub, cls_eq_zero]
+    refine ⟨-(p /ₘ (X - C μ) ^ k), ?_⟩
+    have h1 := modByMonic_add_div p ((X - C μ) ^ k)
+    linear_combination h1
+
+/-- `cycMul` as a linear map of complex vector spaces. -/
+noncomputable def cycLin (μ : ℂ) (k k' : ℕ) (g : ℂ[X]) (h : (X - C μ) ^ k' ∣ g * (X - C μ) ^ k) :
+    CycMod μ k →ₗ[ℂ] CycMod μ k' where
+  toFun := cycMul μ k k' g h
+  map_add' := (cycMul μ k k' g h).map_add
+  map_smul' := fun a v => (cycMul μ k k' g h).map_smul (C a) v
+
+theorem cycLin_cls (μ : ℂ) (k k' : ℕ) (g : ℂ[X]) (h : (X - C μ) ^ k' ∣ g * (X - C μ) ^ k) (p : ℂ[X]) :
+    cycLin μ k k' g h (cls μ k p) = cls μ k' (g * p) := cycMul_cls μ k k' g h p
+
+/-- `e_μ(m, m') = k_μ(m') - k_μ(m) + κ_μ(m, m')`. -/
+def eMu (D : GapData) (μ : ℂ) (m m' : D.M) : ℕ := D.k μ m' + D.κ μ m m' - D.k μ m
+
+theorem eMu_dvd (D : GapData) (μ : D.Λ) (m m' : D.M) :
+    (X - C μ.1) ^ D.k μ.1 m' ∣ (X - C μ.1) ^ eMu D μ.1 m m' * (X - C μ.1) ^ D.k μ.1 m := by
+  rw [← pow_add]
+  refine pow_dvd_pow _ ?_
+  unfold eMu
+  omega
+
+/-- **(3.2)** (`eq:F`): the functor of gap data. The operator `z` is the multiplication by the polynomial `X` in
+every summand. -/
+noncomputable def gapFun (D : GapData) (hD : IsGapData D) : ModFunctor.{0} D.M where
+  obj m := ∀ μ : D.Λ, CycMod μ.1 (D.k μ.1 m)
+  z m := LinearMap.pi fun μ => cycLin μ.1 _ _ X (dvd_mul_left _ _) ∘ₗ LinearMap.proj μ
+  map {m m'} h := LinearMap.pi fun μ =>
+    cycLin μ.1 _ _ ((X - C μ.1) ^ eMu D μ.1 m m') (eMu_dvd D μ m m') ∘ₗ LinearMap.proj μ
+  map_z {m m'} h v := funext fun μ => by
+    obtain ⟨p, hp⟩ := cls_surj _ _ (v μ)
+    change cycLin μ.1 _ _ _ (eMu_dvd D μ m m') (cycLin μ.1 _ _ X (dvd_mul_left _ _) (v μ)) =
+      cycLin μ.1 _ _ X (dvd_mul_left _ _) (cycLin μ.1 _ _ _ (eMu_dvd D μ m m') (v μ))
+    rw [← hp, cycLin_cls, cycLin_cls, cycLin_cls, cycLin_cls, ← mul_assoc, ← mul_assoc, mul_comm X]
+  map_id m v := funext fun μ => by
+    obtain ⟨p, hp⟩ := cls_surj _ _ (v μ)
+    change cycLin μ.1 _ _ _ (eMu_dvd D μ m m) (v μ) = v μ
+    have h1 : eMu D μ.1 m m = 0 := by
+      unfold eMu
+      rw [(hD μ.1 μ.2).1 m]
+      omega
+    rw [← hp, cycLin_cls, h1, pow_zero, one_mul]
+  map_comp {m m' m''} h h' v := funext fun μ => by
+    obtain ⟨p, hp⟩ := cls_surj _ _ (v μ)
+    change cycLin μ.1 _ _ _ (eMu_dvd D μ m' m'') (cycLin μ.1 _ _ _ (eMu_dvd D μ m m') (v μ)) =
+      cycLin μ.1 _ _ _ (eMu_dvd D μ m m'') (v μ)
+    rw [← hp, cycLin_cls, cycLin_cls, cycLin_cls, ← sub_eq_zero, ← map_sub, cls_eq_zero]
+    obtain ⟨h1, h2, h3⟩ := hD μ.1 μ.2
+    -- `e(m, m'') = min(k(m''), e(m, m') + e(m', m''))`
+    have key : eMu D μ.1 m m'' = min (D.k μ.1 m'') (eMu D μ.1 m m' + eMu D μ.1 m' m'') := by
+      unfold eMu
+      rcases h.eq_or_lt with rfl | hlt
+      · rw [h1]
+        rcases h'.eq_or_lt with rfl | hlt'
+        · rw [h1]
+          omega
+        · have := h2 _ _ hlt'
+          omega
+      · rcases h'.eq_or_lt with rfl | hlt'
+        · rw [h1]
+          have := h2 _ _ hlt
+          omega
+        · have a1 := h2 _ _ hlt
+          have a2 := h2 _ _ hlt'
+          have a3 := h3 _ _ _ hlt hlt'
+          omega
+    rw [← mul_assoc, ← pow_add, ← sub_mul]
+    refine Dvd.dvd.mul_right ?_ p
+    rcases le_total (D.k μ.1 m'') (eMu D μ.1 m m' + eMu D μ.1 m' m'') with h4 | h4
+    · rw [key, min_eq_left h4]
+      exact dvd_sub (pow_dvd_pow _ (by omega)) dvd_rfl
+    · rw [key, min_eq_right h4, add_comm, sub_self]
+      exact dvd_zero _
+
+/-- The submodule `U` of `F(m)` that corresponds to `i = (i_μ)_μ`: the component `v_μ` of `v ∈ U` belongs to
+`(z - μ)^{k_μ(m) - i_μ} ℂ[z]/((z - μ)^{k_μ(m)})` for all `μ`. -/
+def gapSub (D : GapData) (hD : IsGapData D) (m : D.M) (i : D.Λ → ℕ) : Submodule ℂ ((gapFun D hD).obj m) where
+  carrier := {v | ∀ μ : D.Λ, ∃ w : CycMod μ.1 (D.k μ.1 m), v μ = ((X - C μ.1) ^ (D.k μ.1 m - i μ) : ℂ[X]) • w}
+  zero_mem' := fun μ => ⟨0, (smul_zero _).symm⟩
+  add_mem' := fun {v v'} hv hv' μ => by
+    obtain ⟨w, hw⟩ := hv μ
+    obtain ⟨w', hw'⟩ := hv' μ
+    exact ⟨w + w', by rw [smul_add, ← hw, ← hw']; rfl⟩
+  smul_mem' := fun a v hv μ => by
+    obtain ⟨w, hw⟩ := hv μ
+    exact ⟨a • w, by rw [poly_smul_comm, ← hw]; rfl⟩
+
+theorem gapSub_z {D : GapData} (hD : IsGapData D) (m : D.M) (i : D.Λ → ℕ) :
+    ∀ v ∈ gapSub D hD m i, (gapFun D hD).z m v ∈ gapSub D hD m i := fun v hv μ => by
+  obtain ⟨w, hw⟩ := hv μ
+  refine ⟨(X : ℂ[X]) • w, ?_⟩
+  have h1 : (gapFun D hD).z m v μ = (X : ℂ[X]) • v μ := by
+    obtain ⟨p, hp⟩ := cls_surj _ _ (v μ)
+    change cycLin μ.1 _ _ X (dvd_mul_left _ _) (v μ) = _
+    rw [← hp, cycLin_cls, ← smul_eq_mul, map_smul]
+  rw [h1, hw, smul_smul, smul_smul, mul_comm]
+
+/-- The element `(m, U)` of `L(F)` that corresponds to the element `(m, i)` of `L(M; (k_μ, κ_μ)_{μ ∈ Λ})`. -/
+def gapU (D : GapData) (hD : IsGapData D) (u : GLat D) : FunLat (gapFun D hD) :=
+  ⟨u.val.1, ⟨gapSub D hD u.val.1 u.val.2, gapSub_z hD _ _⟩⟩
+
+/-- The `μ`-primary part of `F(m)`: the elements whose components at all `ν ≠ μ` are `0`. These are the elements that a
+power of `z - μ` maps to `0`, since `z - μ` is invertible on the summands for `ν ≠ μ`. -/
+def primPart (D : GapData) (hD : IsGapData D) (m : D.M) (μ : D.Λ) : Submodule ℂ ((gapFun D hD).obj m) where
+  carrier := {v | ∀ ν : D.Λ, ν ≠ μ → v ν = 0}
+  zero_mem' := fun _ _ => rfl
+  add_mem' := fun {v v'} hv hv' ν hν => by
+    change v ν + v' ν = 0
+    rw [hv ν hν, hv' ν hν, add_zero]
+  smul_mem' := fun a v hv ν hν => by
+    change a • v ν = 0
+    rw [hv ν hν, smul_zero]
+
+/-- **(3.3)** (`eq:LF`) and the description of the labels after it. For gap data `D`:
+1. `gapU D` is an isomorphism of `L(M; (k_μ, κ_μ)_{μ ∈ Λ})` onto `L(F)`;
+2. the `μ`-primary part of the submodule `U` that corresponds to `(m, i)` has dimension `i_μ`;
+3. `(m, i')` arises from `(m, i)` by adding `1` at `μ`, that is, `(m, i) ⋖ (m, i')` has the label `μ`, if and only if
+`U ⊆ U'`, `dim U'/U = 1` and `z` acts as `μ` on `U'/U`. Here `μ ∈ Λ`; this is every case, since for `μ ∉ Λ` there is no
+label `μ`, and `z` does not act as `μ` on a one-dimensional `U'/U`: all eigenvalues of `z` on `F(m)` are in `Λ`. -/
+def stmt_gapFun_iso : Prop :=
+  ∀ (D : GapData) (hD : IsGapData D), Function.Bijective (gapU D hD) ∧
+    (∀ u v : GLat D, gLE D u v ↔ funLatLE (gapFun D hD) (gapU D hD u) (gapU D hD v)) ∧
+    (∀ (m : D.M) (i : D.Λ → ℕ), (∀ μ : D.Λ, i μ ≤ D.k μ.1 m) → ∀ μ : D.Λ,
+      Module.finrank ℂ ↥(gapSub D hD m i ⊓ primPart D hD m μ) = i μ) ∧
+    ∀ (m : D.M) (i i' : D.Λ → ℕ), (∀ μ : D.Λ, i μ ≤ D.k μ.1 m) → (∀ μ : D.Λ, i' μ ≤ D.k μ.1 m) → ∀ μ : D.Λ,
+      (i' μ = i μ + 1 ∧ ∀ ν, ν ≠ μ → i' ν = i ν) ↔
+        gapSub D hD m i ≤ gapSub D hD m i' ∧
+        Module.finrank ℂ ↥(gapSub D hD m i') = Module.finrank ℂ ↥(gapSub D hD m i) + 1 ∧
+        ∀ v ∈ gapSub D hD m i', (gapFun D hD).z m v - μ.1 • v ∈ gapSub D hD m i
+
+/-! ### Theorem 6.1 -/
+
+/-- **Theorem 6.1** (`thm:several`), for every functor `F : M → Mod` with `F(0) = 0` such that all eigenvalues of `z` on
+the modules `F(m)` belong to `Σ`. -/
+def stmt_thm_several_all : Prop :=
+  ∀ (H : Type u) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [TopologicalSpace.SeparableSpace H] (M : Type w) [Lattice M] [BoundedOrder M] [Fintype M]
+    (F : ModFunctor.{v} M) (T : H →L[ℂ] H) (Hm : M → Submodule ℂ H) (Sig : Set ℂ),
+    GPBase T Hm → spectrum ℂ T = Sig → (∀ z ∈ Sig, InGenPos (T - z • (1 : H →L[ℂ] H)) Hm) →
+    Subsingleton (F.obj ⊥) → (∀ m μ, Module.End.HasEigenvalue (F.z m) μ → μ ∈ Sig) →
+    ∃ (R : Type u) (_ : NormedAddCommGroup R) (_ : InnerProductSpace ℂ R) (_ : CompleteSpace R)
+      (X : R →L[ℂ] H) (S : R →L[ℂ] R),
+      TopologicalSpace.SeparableSpace R ∧ Function.Injective X ∧ X ∘L S = T ∘L X ∧
+      ∃ φ : ↥(Lat S) ≃ FunLat F,
+        -- (a)
+        (∀ L L' : ↥(Lat S), L ≤ L' ↔ funLatLE F (φ L) (φ L')) ∧
+        (∀ L : ↥(Lat S), (L.val.map (X : R →ₗ[ℂ] H)).topologicalClosure = Hm (φ L).1) ∧
+        -- (b)
+        (∀ (m : M) (U U' : {U : Submodule ℂ (F.obj m) // ∀ v ∈ U, F.z m v ∈ U}) (L L' : ↥(Lat S)), U.val ≤ U'.val →
+          φ L = ⟨m, U⟩ → φ L' = ⟨m, U'⟩ →
+            ∃ Ψ : (↥L'.val ⧸ L.val.submoduleOf L'.val) ≃ₗ[ℂ] (↥U'.val ⧸ U.val.submoduleOf U'.val),
+              ∀ (y : ↥L'.val) (u : ↥U'.val), Ψ (Submodule.Quotient.mk y) = Submodule.Quotient.mk u →
+                Ψ (Submodule.Quotient.mk ⟨S y, L'.2.2 y y.2⟩) = Submodule.Quotient.mk ⟨F.z m u, U'.2 u u.2⟩) ∧
+        (∀ L L' : ↥(Lat S), L ≤ L' → (φ L).1 ≠ (φ L').1 →
+          ¬ FiniteDimensional ℂ ↥(L'.val ⊓ L.valᗮ) ∧ gapSpec S L.val L'.val = Sig) ∧
+        -- (c)
+        ∃ Q : ℂ[X], Q ≠ 0 ∧ (∀ z : ℂ, Q.eval z = 0 → z ∈ Sig) ∧
+          ∃ G : H →L[ℂ] R, X ∘L G = aeval T Q ∧
+            ∀ (m : M), ∀ x ∈ Hm m, G x ∈ (φ.symm ⟨m, ⟨⊥, fun v hv => by
+              rw [(Submodule.mem_bot ℂ).1 hv, map_zero]
+              exact Submodule.zero_mem _⟩⟩).val
+
+end FinInv

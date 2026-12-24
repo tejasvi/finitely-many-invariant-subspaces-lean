@@ -107,6 +107,16 @@ import FinInv.Xi
 import FinInv.SpecGapSpec
 import FinInv.GapSpec
 import FinInv.GapSpecB
+import FinInv.SpecFunSev
+import FinInv.FunLatA
+import FinInv.GapFun
+import FinInv.FunSevA
+import FinInv.FunSevB
+import FinInv.FunSevC
+import FinInv.FunSevMain
+import FinInv.GapQuot
+import FinInv.SpecNonQnIff
+import FinInv.NonQnIff
 
 /-!
 # Lean 4 formalization of part of "Operators with finitely many invariant subspaces"
