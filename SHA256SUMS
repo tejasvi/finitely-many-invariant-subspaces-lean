@@ -1,8 +1,9 @@
-f53dee1ff2f0ee65c715480b10aa74cff2ac30eb531218d69defb60371082aef  ./FORMALIZATION.md
+987e2cddba90341ef3cb2cc9d21d42d1ab3d9b36719ac6ea6e32e5a64b3f8e4b  ./FORMALIZATION.md
 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  ./LICENSE
+b1a129ee78e53a06481f8cbd7f86bf1775e32de54a06d20b2fbb28cbdbe2a69d  ./PROOF_Q81.md
 606d10a2dc9a136359989bbdb2185ef4b710a8c13ac03d2fc6f6b3919b128f36  ./PROOF_THM41.md
-5f9c89102d6450f1345404c2f532d3b7f9e2bc3f129642aa061f4bab1b9d52ac  ./README.md
-d7641c7fbb5c69ecdd7963dc1344ef5bc6fe3261373673a49382815b7eddbd1a  ./lean/FinInv.lean
+7e78b760b5728c5a38839131c3b14eb13f2e86c6d39273f5ec46ef2482b00b1c  ./README.md
+9c6c25e1734ffe97560d4df87c21387bd84f78531f77a8442adf5f331417a759  ./lean/FinInv.lean
 06f75584a3f0db469f489b33563d1c4055b95c5b777b1503b8e335e5852740d8  ./lean/FinInv/AsmA.lean
 f111aee84bb0c49069e15bee742e37df904ce96795c2d6b01c235030672e1b12  ./lean/FinInv/AsmFinal.lean
 3387678944884c7bad96f1655b5116701f8794893a818dc8594baae61b95f236  ./lean/FinInv/AsmI.lean
@@ -53,6 +54,15 @@ fd1c276682f87ea7ba914875b23a8c3e2e64e055414cd82e24774c6c6b78c844  ./lean/FinInv/
 0baa70060fc5e3b2f56ce7bdffa246814310178531d912fe76d678361fa8d26d  ./lean/FinInv/PosC.lean
 2737f4f5492ecc35eb76764fbda1c3f79ef320cb63d51791e6d63952aeb683f5  ./lean/FinInv/PosD.lean
 6d426ee8f51bf341ad51a0d19b4685663648159b41b9e986043c9285ee68953f  ./lean/FinInv/PosEA.lean
+7af755b3bb1bc6fe74da4763ca2a740ae0de6da670003701c78d3b51c069de1c  ./lean/FinInv/Q81Append.lean
+f265d8a51e17b0048fd64010b901fb59a8923f8c0f25499bf2a08e8fb1834808  ./lean/FinInv/Q81Gap.lean
+79e960a7fbf24dacae9fb538616a170da482a487ca32e28d85e784fd24a2ab38  ./lean/FinInv/Q81Graph.lean
+bffc6f30f1f7e7cc1536eab27bd48ffb552f473e0a4cab0c3b7d3ce92b253b3f  ./lean/FinInv/Q81Join.lean
+e9f821a30d550452a4296c8f8b8e5648c597106b9ca3c8ed217469ec01e2f878  ./lean/FinInv/Q81Main.lean
+524289054112e4a97973d688abaf9b2b424ef26add9bc126833531a5e96fd660  ./lean/FinInv/Q81Nil.lean
+7ae555f266160618d6e7e624759744fb6aecd8cc981a001d7ecdc1b1ddb8d52b  ./lean/FinInv/Q81Small.lean
+17e51c6ba0db58c6a239ad12c778095341d0a134bc5a854a12bb4e47051bd330  ./lean/FinInv/Q81Step.lean
+ec565e1bcbb72f1a0c86657196543ad2967ec618574e59997c5955a5f80c7610  ./lean/FinInv/Q81Tower.lean
 8429703bae2a7a2fe1a1158c675208e850957fc06906d60b69231ebef3ec0afb  ./lean/FinInv/RieszA.lean
 26b058ab602a0a52814cb10dc84dac7476eaf04af64398c7056d6f9c2fac8de9  ./lean/FinInv/RieszB.lean
 440329fc81a9760583b05139326df424d8041cc3180113e0a9da5808297f8d3a  ./lean/FinInv/RieszC.lean
@@ -84,6 +94,7 @@ f29c27ab0cbb8e4e1eb7a85e4ddc31ac42cc201fcd9285f8279ac7cfb573853e  ./lean/FinInv/
 c8d1205d9980bdb06fd1d808337cd96f2c00fce984c722a5d47a383adf5612f9  ./lean/FinInv/SpecGapSpec.lean
 6e0e33fabab3927fe9bb8439c1c43eedfda4319813c0c6396f0b819d9ed974b1  ./lean/FinInv/SpecMore.lean
 81f50e8dd2122dacf0e5a17689e4ab9120e5607b3df154c03f87b974da593e89  ./lean/FinInv/SpecNonQnIff.lean
+699bf12b6b2528893ba8cdac3faf5965c238eccb3d6f30b7ac4f0f53ee80ba31  ./lean/FinInv/SpecQ81.lean
 a026cecfeed68064dc9f6b232e956571146d8c2622691ae7aa41530e98e35da5  ./lean/FinInv/SpecSeveral.lean
 e064e12d48a5b8522b5a45a2be1542ad6799c5f693cc8b2e8055b12fddeff60b  ./lean/FinInv/SpecSeveralB.lean
 ef9765af7998baa8c08d5a68a6084ca5c07a90b835fb01d730685a875eebc6df  ./lean/FinInv/SpecSeveralC.lean
@@ -306,7 +317,7 @@ a9ab4c57772810759a3a173afc694006da71e7e87a4ab518a1d5d8779625202e  ./lean/ISP/Str
 46c4522a3647c699ffc1e13d2deed8efaf8adecb398e161df67dc21eb05ad163  ./lean/ISP/ThmAB.lean
 ab033082d4142df277c8929ee861af43641f6271bba3d18908775fda5aa38360  ./lean/ISP/ThmD.lean
 f0084f153d2e7bc37f495befed71b5a9fc27fc654e65f4d4bdff49c710f7a1dd  ./lean/ISP/WotCluster.lean
-812ef79488972eaaa1479cfe1064aeb2d9e25009477cec31eea819703ade01df  ./lean/audit/AxiomsFinInv.lean
+76a4a11cdd357d83b671c5ad3b99c2b8a62a5bb45cc7a49b8b65ff9fcb368e10  ./lean/audit/AxiomsFinInv.lean
 34b19aaa3b491d7b40bb55c0c8952acf2dc135e877a1a47496aa1eedd3018899  ./lean/lake-manifest.json
 ad918005592a8067925b6da7725df35d02fc77098fd5b456b49c641f8597b11a  ./lean/lakefile.toml
 ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c  ./lean/lean-toolchain

@@ -5,8 +5,8 @@ subspaces", version 1 (Zenodo 10.5281/zenodo.25516295; `main.tex` sha256
 `4b5ec77eb56f24f832acf3dc0e27924675ff0c3f5af6418d4aab76fcff69d5e1`, `main.pdf` sha256
 `1491b21d08e80535ec5210e1d4d3d02007b4ca87cef8948213028a5f9a84adc5`). Numbers and LaTeX labels refer to that paper. The
 Lean project is the folder `lean/`; paths below are relative to `lean/`. The statements and proofs of this record are in
-`FinInv/`. The folder `ISP/` contains the part of version 12 of the Lean record of "Attainable lattices after a
-counterexample to the invariant subspace problem" (Zenodo 10.5281/zenodo.25586880) on which they depend: its definitions
+`FinInv/`. The folder `ISP/` contains the part of version 13 of the Lean record of "Attainable lattices after a
+counterexample to the invariant subspace problem" (Zenodo 10.5281/zenodo.25593921) on which they depend: its definitions
 of `Lat T`, covers in `Lat T` and the standing hypotheses of general position, and some of its theorems (see §5 below).
 
 ## 1. Summary
@@ -90,7 +90,17 @@ of `Lat T`, covers in `Lat T` and the standing hypotheses of general position, a
   - **Remark 6.2**: if `Lat T` is finite, `σ(T)` is the union of the spectra of the compressions of `T` to the gaps of a
     maximal chain, and these spectra are connected; and the operator in Theorem A can be chosen such that the
     compression to every infinite-dimensional gap has the spectrum `Σ`; with the remark in Question 8.1 that for a chain
-    with three elements and two infinite-dimensional gaps the two spectra intersect (the question itself is open);
+    with three elements and two infinite-dimensional gaps the two spectra intersect;
+  - from Section 8, **Question 8.1**, a partial answer for chains (it is not in version 1 of the paper): let `K_1, …,
+    K_n`, `n ≥ 1`, be compact connected sets with a common point `a`, and suppose that some polynomial `h` has `h(a) =
+    1` and `|h| < 1` at the other points of `K_1 ∪ ⋯ ∪ K_n`; for example, that a closed disc of positive radius contains
+    all `K_i` and has `a` on its boundary. Then there is a bounded operator on `ℓ²` whose lattice is a chain with `n +
+    1` elements, with infinite-dimensional gaps, such that the compression to the `i`-th gap has the spectrum `K_i`. For
+    a chain with three elements, two infinite-dimensional gaps and spectra in `ℝ`, nonempty compact connected sets
+    `K_1`, `K_2` occur if and only if they intersect. The question is not answered in general, also not for chains:
+    common points at which the weaker condition of `FinInv.Q81.chain_spectra` fails are not covered (for example, if
+    `K_1` is a closed disc of positive radius and `K_2` consists of its centre), for `n ≥ 3` a point common to all `K_i`
+    is assumed, and all gaps are infinite-dimensional;
   - from Section 8, the case of Question 8.5 (`q:split`) that the paper states as known: if `Lat T'` and `Lat S` are
     finite, `σ(T') ∩ σ(S) = ∅` and one of the two spaces is finite-dimensional, every closed invariant subspace of `T' ⊕
     S` has the form `N' ⊕ K`. The question itself is open.
@@ -118,7 +128,7 @@ of `Lat T`, covers in `Lat T` and the standing hypotheses of general position, a
   files, and nothing in this record uses them. Parts of the project `isp-hilbert-spaces`, statements and some of the
   proofs, were read as text; no text or code was copied from it.
 - **Not formalized:** the lemmas and propositions of Section 4 in their printed form, the questions of Section 8 apart
-  from the remarks in Questions 8.1 and 8.5 above, and some remarks and discussions. See §4.
+  from the results on Questions 8.1 and 8.5 above, and some remarks and discussions. See §4.
 - **Axioms.** Every theorem depends only on `propext`, `Classical.choice` and `Quot.sound` (`audit/AxiomsFinInv.lean`).
   There is no `sorry`, no `axiom` and no `native_decide`.
 
@@ -135,18 +145,19 @@ of Example 3.3, with `M3y`, `m3xLab`, `m3yLab`, `m3Data`, `sqData`), `FinInv/Spe
 1.2, with `XiEdge`), `FinInv/SpecGapSpec.lean` (Remark 6.2 and the remark in Question 8.1, with `gapSpec`),
 `FinInv/SpecFunSev.lean` (`L(F)`, (3.2), (3.3) and Theorem 6.1 for every functor, with `funSup`, `funInf`, `gapFun`,
 `gapSub`, `gapU`, `primPart`), `FinInv/SpecNonQnIff.lean` (the converse of Proposition 8.5(i) of "Attainable lattices
-after a counterexample to the invariant subspace problem") and `FinInv/ThmBSpace.lean` (the statements after Theorem B,
-with their proofs). Theorems A and B as equivalences (`FinInv.thmA_iff`, `FinInv.ThmB.thmB_iff`) are stated in the
-theorems themselves. They use the definitions `Lat`, `IsCoverIn`, `IsMaxChain`, `IsLatCong`, `ell2`, `GPBase`,
-`InGenPos`, `InfCodimIn`, `adjRangeIn`, `ModFunctor`, `FunLat`, `funLatLE`, `AttainsGapsL2` and `OneCovAdj` of the Lean
-record cited above, in the namespace `ISP`. The statements `stmt_thm_base0` and `stmt_thmA_suff` (`FinInv/Spec.lean`)
-are theorems (`FinInv.thm_base0`, `FinInv.thmA_suff`); they are also hypotheses of some intermediate theorems, which is
-shown in the column "Hypothesis" of the table. The lists "Not stated" in the docstrings of the `Spec*.lean` files refer
-to the single file, or to an earlier version of this record; the current list is §4. Proofs are theorems `FinInv.X :
-stmt_X`; the intermediate results that take a hypothesis are stated as implications. The statements about a general
-Hilbert space are stated for every universe, except Theorems 5.3 and 6.1 for gap data, Theorem B and the Riesz
-decomposition, which are stated for Hilbert spaces in `Type` (in Theorem B this is no restriction, because the space is
-separable); those about `ℓ²` or finite lattices in `Type` have no universe parameter.
+after a counterexample to the invariant subspace problem"), `FinInv/SpecQ81.lean` (the partial answer to Question 8.1,
+with `SmallPoly`, `PeakPoly`, `ChainWithSpectra`) and `FinInv/ThmBSpace.lean` (the statements after Theorem B, with
+their proofs). Theorems A and B as equivalences (`FinInv.thmA_iff`, `FinInv.ThmB.thmB_iff`) are stated in the theorems
+themselves. They use the definitions `Lat`, `IsCoverIn`, `IsMaxChain`, `IsLatCong`, `ell2`, `GPBase`, `InGenPos`,
+`InfCodimIn`, `adjRangeIn`, `ModFunctor`, `FunLat`, `funLatLE`, `AttainsGapsL2` and `OneCovAdj` of the Lean record cited
+above, in the namespace `ISP`. The statements `stmt_thm_base0` and `stmt_thmA_suff` (`FinInv/Spec.lean`) are theorems
+(`FinInv.thm_base0`, `FinInv.thmA_suff`); they are also hypotheses of some intermediate theorems, which is shown in the
+column "Hypothesis" of the table. The lists "Not stated" in the docstrings of the `Spec*.lean` files refer to the single
+file, or to an earlier version of this record; the current list is §4. Proofs are theorems `FinInv.X : stmt_X`; the
+intermediate results that take a hypothesis are stated as implications. The statements about a general Hilbert space are
+stated for every universe, except Theorems 5.3 and 6.1 for gap data, Theorem B and the Riesz decomposition, which are
+stated for Hilbert spaces in `Type` (in Theorem B this is no restriction, because the space is separable); those about
+`ℓ²` or finite lattices in `Type` have no universe parameter.
 
 | Paper item | Lean statement | Lean theorem | Hypothesis | File |
 |---|---|---|---|---|
@@ -214,6 +225,11 @@ separable); those about `ℓ²` or finite lattices in `Type` have no universe pa
 | Remark 6.2 (`rem:gapspec`), second part: if `Lat T` is finite, `σ(T)` is the union of the spectra of the compressions of `T` to the gaps of a maximal chain, and these spectra are connected | `stmt_gapspec_chain` | `FinInv.gapspec_chain` | — | `FinInv/GapSpec.lean` |
 | Remark 6.2, first sentence, as an addition to the sufficiency in Theorem A: `T` can be chosen such that the compression to every infinite-dimensional gap has the spectrum `Σ` | `stmt_gapspec_constructed` | `FinInv.gapspec_constructed` | — | `FinInv/GapSpecB.lean` |
 | The remark in Question 8.1 (`q:gapspec`): for a chain with three elements and two infinite-dimensional gaps the two spectra intersect | `stmt_gapspec_three` | `FinInv.gapspec_three` | — | `FinInv/GapSpec.lean` |
+| Question 8.1, partial answer for chains (not in version 1 of the paper): if `K_1, …, K_n`, `n ≥ 1`, are compact and connected with a common point `a`, and polynomials that vanish at `a` can be made small on `K_1 ∪ ⋯ ∪ K_n` without a change of their Taylor polynomials at `a` (`SmallPoly`), there is a bounded operator on `ℓ²` whose lattice is a chain `H_0 ⊂ ⋯ ⊂ H_n` with infinite-dimensional gaps such that the compression to `H_i ⊖ H_{i-1}` has the spectrum `K_i` | `stmt_chain_spectra` | `FinInv.Q81.chain_spectra` | — | `FinInv/Q81Small.lean`, `Q81Join.lean`, `Q81Nil.lean`, `Q81Append.lean`, `Q81Graph.lean`, `Q81Step.lean`, `Q81Tower.lean`, `Q81Gap.lean`, `Q81Main.lean` |
+| This condition holds if some polynomial `h` has the value `1` at `a` and absolute value `< 1` at the other points of `K_1 ∪ ⋯ ∪ K_n` (`PeakPoly`) | `stmt_small_of_peak` | `FinInv.Q81.small_of_peak` | — | `FinInv/Q81Small.lean` |
+| The partial answer under the condition `PeakPoly` | `stmt_chain_spectra_peak` | `FinInv.Q81.chain_spectra_peak` | — | `FinInv/Q81Main.lean` |
+| `PeakPoly` holds if a closed disc of positive radius contains `K_1 ∪ ⋯ ∪ K_n` and has `a` on its boundary | `stmt_peak_of_disc` | `FinInv.Q81.peak_of_disc` | — | `FinInv/Q81Small.lean` |
+| Question 8.1 for a chain with three elements, two infinite-dimensional gaps and spectra in `ℝ`: nonempty compact connected `K_1`, `K_2` occur iff they intersect | `stmt_real_spectra` | `FinInv.Q81.real_spectra` | — | `FinInv/Q81Main.lean` |
 | Theorem B in finite dimension (reference [2] of the paper), both directions: for `Σ` nonempty and finite, `(L, t)` is the labelled lattice of an operator with spectrum `Σ` on a finite-dimensional space iff it is a product of chains, one for each `ω ∈ Σ`, each with at least two elements and only `ω`-covers | `stmt_thmB_fd` | `FinInv.ThmB.thmB_fd` | — | the files of the row on the sufficiency with (a) for at most one `i`, `FinInv/ThmBSuffFB.lean`, `ThmBSuffFC.lean`, and `split_hyp` and `finDimHyp` from `ThmBSplit.lean` and `ThmBFin.lean` |
 
 The theorems `FinInv.cor_posets_form_of` and `FinInv.cor_posets_nec_of` (`FinInv/PosD.lean`) derive the first sentence
@@ -304,6 +320,11 @@ proved as `FinInv.ThmB.jordan_hyp`, `FinInv.ThmB.prodB_hyp` and `FinInv.ThmB.fd_
 - In Remark 6.2 and Question 8.1 (`FinInv/SpecGapSpec.lean`), `gapSpec T N N'` is the spectrum of the compression of `T`
   to `N' ⊖ N`, as an operator on this space. "In the operators constructed here" is stated as an addition to the
   sufficiency in Theorem A: some operator with the properties there has this one as well.
+- In the partial answer to Question 8.1 (`FinInv/SpecQ81.lean`), the chain is a strictly increasing family `H : Fin (n +
+  1) → Submodule ℂ ell2` with `H 0 = 0`, `H n = ℓ²` and `Lat T = {H 0, …, H n}`. The sets are `K : Fin n → Set ℂ`, so
+  `K_{i+1}` is the spectrum of the compression to `H_{i+1} ⊖ H_i`, `i = 0, …, n − 1`. `SmallPoly Σ a` says: for all `m`
+  and `ε > 0` and every polynomial `p` with `p(a) = 0` there is a polynomial `q` with `(z − a)^m ∣ q − p` and `|q| ≤ ε`
+  on `Σ`. Sets of real numbers are mapped to `ℂ`.
 - In Theorem 6.1 for gap data (`FinInv/SpecSeveral.lean`), as in Theorem 9.8 of the Lean record cited above, "a Hilbert
   space `𝓡 ⊆ ℋ`, continuously included, with `T 𝓡 ⊆ 𝓡`" is a Hilbert space `R` with a bounded injective `X : R → ℋ` and
   a bounded `S : R → R` with `X S = T X` (so `S = T|_𝓡`). `L(F)` is replaced by `L(M; (k_μ, κ_μ)_{μ ∈ Λ})` through
@@ -352,10 +373,16 @@ proved as `FinInv.ThmB.jordan_hyp`, `FinInv.ThmB.prodB_hyp` and `FinInv.ThmB.fd_
 - The lemmas and propositions of Section 4 (Lemmas 4.2–4.4, 4.6 and 4.7 and Propositions 4.5 and 4.8) in their printed
   form. They are steps of the printed proof of Theorem 4.1; the formal proof has its own versions (§5 and
   `PROOF_THM41.md`).
-- The questions of Section 8, apart from two remarks in them that are formalized: the case of Question 8.5 in which one
-  of the two spaces is finite-dimensional, and the necessary condition in Question 8.1 for a chain with three elements.
-  The fact mentioned in Question 8.5 that the splitting holds if the polynomially convex hulls of the two spectra are
-  disjoint is not formalized.
+- The questions of Section 8, apart from the case of Question 8.5 in which one of the two spaces is finite-dimensional,
+  and, in Question 8.1, the necessary condition for a chain with three elements and the partial answer for chains
+  (`FinInv/SpecQ81.lean`). If all infinite-dimensional gaps have the same spectrum, Question 8.1 is answered by Theorem
+  A and Remark 6.2. Apart from this case, not treated are: chains in which neighbouring sets `K_i` intersect, but the
+  `K_i` have no common point at which `SmallPoly` holds; chains that also have one-dimensional gaps; and lattices that
+  are not chains. That neighbouring sets must intersect is formalized for a chain with three elements only
+  (`FinInv.gapspec_three`). That `SmallPoly Σ a` fails, for a compact `Σ` and `a ∈ Σ`, if `a` is not on the boundary of
+  the unbounded component of `ℂ ∖ Σ` (by the maximum principle and Cauchy's estimates) is not formalized. The fact
+  mentioned in Question 8.5 that the splitting holds if the polynomially convex hulls of the two spectra are disjoint is
+  not formalized.
 - The answer to Question 12.2 of "Attainable lattices after a counterexample to the invariant subspace problem" for
   finite lattices, which the paragraph after Corollary 1.2 draws from Theorems A and B, as a separate statement; the
   part of the question about finite posets is answered by `FinInv.nonqn_iff`.
@@ -464,8 +491,22 @@ proved as `FinInv.ThmB.jordan_hyp`, `FinInv.ThmB.prodB_hyp` and `FinInv.ThmB.fd_
   in the paper, through (2.1) and the triangular form along the chain; a gap with a disconnected spectrum would have a
   nontrivial Riesz projection. For the first sentence of the remark, an infinite-dimensional gap of the operator
   constructed for Theorem A belongs to different first coordinates, and the spectrum clause of Theorem 6.1(b) passes to
-  its compression. For the chain with three elements the paper cites a similarity theorem; here, if the two spectra were
-  disjoint, the Riesz projection `P` would give two incomparable members of `Lat T`, `ran P` and `ker P`.
+  its compression. For the chain with three elements the paper cites a similarity theorem of Rosenblum; here, if the two
+  spectra were disjoint, the Riesz projection `P` would give two incomparable members of `Lat T`, `ran P` and `ker P`.
+- The partial answer to Question 8.1 (`FinInv/Q81*.lean`; a readable account is `PROOF_Q81.md`): the construction of
+  Theorem 4.1 (`FinInv/Base0*.lean`, and through it Section 4 of the paper, with the credits given there) for the chain
+  `0 < 1 < ⋯ < n`, with these changes. (a) The diagonal entries that a step adds to the block `i` are in `K_i`, not only
+  in the union; for this the nilpotent operators close to diagonal ones are constructed for all `K_i` together, on the
+  same space and with the same orthonormal basis (`exists_nil_family`). (b) The small polynomials come from `SmallPoly`
+  (`uniform_small`, `joining_small`). If `h(a) = 1` and `|h| < 1` on the rest of `Σ`, then `p (1 − (1 − h^j)^m)` is
+  small on `Σ` for large `j` and agrees with `p` modulo `(z − a)^m`. (c) Only the relations `i ≤ i + 1` are needed, and
+  for them the step is exact: the inclusion of the old space and its adjoint map the sum of the first blocks into the
+  sum of the first blocks (`graph_exact`, `up`, `down`). So the gaps of the limit operator are limits of the gaps of the
+  finite-dimensional models. (d) If `z ∉ K_i`, the inverses on the blocks give an operator that is an inverse of `S − z`
+  on the `i`-th gap, for an operator `S` close to `T` (`notMem_gapSpec_of`); so `z` is not in the spectrum of this gap.
+  If `z ∈ K_i`, those new basis vectors of the block `i` whose diagonal entries tend to `z` are approximate eigenvectors
+  of the adjoint, for the value `z̄`. In the case of real spectra the necessity is `FinInv.gapspec_three`, and `1 − c (z
+  − a)²` with a small `c > 0` is a polynomial `h` for every real `a` and every bounded set of real numbers.
 - The sufficiency in Theorem B with at most one factor (a) (`FinInv/ThmBSuff*.lean`), by induction on `c`, starting with
   the factor (a), if there is one (the sufficiency in Theorem A), and adding the factors (b) one at a time. The step is
   the paper's Case (b): for a Jordan block `J` with eigenvalue `ω ∉ σ(T')`, every member of `Lat(T' ⊕ J)` is a sum `N' ⊕
@@ -493,19 +534,21 @@ proved as `FinInv.ThmB.jordan_hyp`, `FinInv.ThmB.prodB_hyp` and `FinInv.ThmB.fd_
 
 ## 6. Checks and audits
 - **Build:** the project is set up to build with `lake build` (default target `FinInv`). The verification of this
-  release compiled every module (the 303 modules of `FinInv/` and `ISP/` and the root `FinInv.lean`) from source with
+  release compiled every module (the 313 modules of `FinInv/` and `ISP/` and the root `FinInv.lean`) from source with
   `lean` in dependency order, into an empty build directory, with Lean 4 v4.35.0, the lakefile's options and Mathlib
   v4.35.0 (pinned in `lean-toolchain` and `lake-manifest.json`); `lake` itself was not run in that verification.
-- **Axioms:** `audit/AxiomsFinInv.lean` (e.g. `lake env lean audit/AxiomsFinInv.lean`) prints the axioms of 71 theorems
-  (the 66 of the table, the two halves `FinInv.thm_structure_if` and `FinInv.thm_structure_onlyif` of Theorem 3.1, and
+- **Axioms:** `audit/AxiomsFinInv.lean` (e.g. `lake env lean audit/AxiomsFinInv.lean`) prints the axioms of 76 theorems
+  (the 71 of the table, the two halves `FinInv.thm_structure_if` and `FinInv.thm_structure_onlyif` of Theorem 3.1, and
   the implications `FinInv.thm_several_of_b`, `FinInv.thm_several_b_of_c` and `FinInv.ThmB.thmB_nec_rel`) and checks, by
   `example`, that each of them proves its statement, except the two halves, `FinInv.ThmB.thmA_split` and the two
   transfer lemmas. For Theorems A and B as equivalences the statement is repeated there.
-- **Audits:** independent reviews compared every statement with the paper, and the Riesz decomposition with the textbook
-  theorem (the encoding notes are in §3) and checked the composition of the final theorems, their premises and their
-  axioms. The proofs themselves are checked by Lean; the reviews read some of them in full, others only in part, and
-  some not at all. The proofs of Theorem 4.1 and of the sufficiency in Theorem B (`FinInv/Base0A.lean`–`Base0J.lean`,
-  `Base0Main.lean`, `Base0Use.lean`, `ThmBTransfer.lean`, `ThmBGen.lean`), of the statements after Theorem B, and those
-  in `Conseq.lean`, `ExRepl.lean`, `Xi.lean`, `GapSpec.lean`, `GapSpecB.lean`, `FunLatA.lean`, `GapFun.lean`,
-  `FunSevA.lean`–`FunSevC.lean`, `FunSevMain.lean`, `GapQuot.lean` and `NonQnIff.lean` were read in full, and so was
-  `PROOF_THM41.md`. No problem was found, and the corrections to this documentation are applied.
+- **Audits:** independent reviews compared every statement with the paper (the partial answer to Question 8.1 with the
+  question), and the Riesz decomposition with the textbook theorem (the encoding notes are in §3) and checked the
+  composition of the final theorems, their premises and their axioms. The proofs themselves are checked by Lean; the
+  reviews read some of them in full, others only in part, and some not at all. The proofs of Theorem 4.1 and of the
+  sufficiency in Theorem B (`FinInv/Base0A.lean`–`Base0J.lean`, `Base0Main.lean`, `Base0Use.lean`, `ThmBTransfer.lean`,
+  `ThmBGen.lean`), of the statements after Theorem B, and those in `Conseq.lean`, `ExRepl.lean`, `Xi.lean`,
+  `GapSpec.lean`, `GapSpecB.lean`, `FunLatA.lean`, `GapFun.lean`, `FunSevA.lean`–`FunSevC.lean`, `FunSevMain.lean`,
+  `GapQuot.lean`, `NonQnIff.lean` and `Q81Small.lean`–`Q81Main.lean` (the nine files of the partial answer to Question
+  8.1) were read in full, and so were `PROOF_THM41.md` and `PROOF_Q81.md`. These readings found no error in a statement
+  or a proof, and the corrections to this documentation are applied.

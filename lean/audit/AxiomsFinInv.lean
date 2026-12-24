@@ -24,6 +24,7 @@ import FinInv.GapFun
 import FinInv.FunSevMain
 import FinInv.GapQuot
 import FinInv.NonQnIff
+import FinInv.Q81Main
 /-! `#print axioms` for the stated results (expected: propext, Classical.choice, Quot.sound). -/
 #print axioms FinInv.base0_genpos
 #print axioms FinInv.lem_gaps
@@ -96,6 +97,11 @@ import FinInv.NonQnIff
 #print axioms FinInv.gapFun_iso
 #print axioms FinInv.thm_several_all
 #print axioms FinInv.nonqn_iff
+#print axioms FinInv.Q81.chain_spectra
+#print axioms FinInv.Q81.small_of_peak
+#print axioms FinInv.Q81.chain_spectra_peak
+#print axioms FinInv.Q81.peak_of_disc
+#print axioms FinInv.Q81.real_spectra
 universe w
 example : FinInv.stmt_thm_base0 → ISP.stmt_genpos_exists := FinInv.base0_genpos
 example : FinInv.stmt_lem_gaps.{w} := FinInv.lem_gaps.{w}
@@ -163,6 +169,12 @@ example : FinInv.stmt_funLat_lattice.{v, w} := FinInv.funLat_lattice
 example : FinInv.stmt_gapFun_iso := FinInv.gapFun_iso
 example : FinInv.stmt_thm_several_all.{u, v, w} := FinInv.thm_several_all
 example : FinInv.stmt_nonqn_iff := FinInv.nonqn_iff
+
+example : FinInv.Q81.stmt_chain_spectra := FinInv.Q81.chain_spectra
+example : FinInv.Q81.stmt_small_of_peak := FinInv.Q81.small_of_peak
+example : FinInv.Q81.stmt_chain_spectra_peak := FinInv.Q81.chain_spectra_peak
+example : FinInv.Q81.stmt_peak_of_disc := FinInv.Q81.peak_of_disc
+example : FinInv.Q81.stmt_real_spectra := FinInv.Q81.real_spectra
 
 /-! Theorems A and B as equivalences; their statements are repeated here. -/
 

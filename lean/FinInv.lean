@@ -117,6 +117,16 @@ import FinInv.FunSevMain
 import FinInv.GapQuot
 import FinInv.SpecNonQnIff
 import FinInv.NonQnIff
+import FinInv.SpecQ81
+import FinInv.Q81Small
+import FinInv.Q81Join
+import FinInv.Q81Nil
+import FinInv.Q81Append
+import FinInv.Q81Graph
+import FinInv.Q81Step
+import FinInv.Q81Tower
+import FinInv.Q81Gap
+import FinInv.Q81Main
 
 /-!
 # Lean 4 formalization of part of "Operators with finitely many invariant subspaces"
